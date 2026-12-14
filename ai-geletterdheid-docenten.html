@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-geletterd voor de klas</title>
+<meta name="claude:search" content="Concept e-learning over AI-geletterdheid voor docenten in primair en voortgezet onderwijs. De docent werkt in tabbladen negen basismodules en vier verdiepingen door met uitleg, doe-opdrachten, voorbeelden per sector en vak, korte checkvragen, een zelfreflectie en een bronnenlijst. Rustig wit, lichtgrijs en pastelblauw met zachte steunkleuren, een getekend kompas, gekleurde kaders en checklists, zoals een online cursus of lesmodule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+--bg:#FFFFFF;--panel:#FAFAF9;--line:#F0F0F0;--blue:#E3ECF2;--blueDeep:#CFDFE8;
+--ink:#3A332E;--soft:#6B625B;--link:#1F4D78;
+--creme:#FCF8F3;--goud:#F7F0DA;--olijf:#E8ECDE;--terra:#F6E4D8;--teal:#DEECE8;--bruin:#EEE8E4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;line-height:1.1;margin:0 0 .5em;color:var(--ink)}
+h1{font-size:clamp(36px,5.4vw,52px);font-weight:400}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:400}
+h3{font-size:21px;font-weight:700;margin-top:1.4em;font-family:Calibri,Carlito,sans-serif}
+p,li{max-width:70ch}
+a{color:var(--link);text-underline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--terra);color:var(--ink);text-align:center;padding:8px 16px;font-weight:700;font-size:15px}
+header{background:var(--blue);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 14px;margin:22px 0 10px;padding:0;list-style:none}
+.facts li{background:var(--bg);border-radius:10px;padding:10px 16px;font-size:15px}
+.facts li b{display:block;font-size:28px;line-height:1.1}
+.compass{width:100%;max-width:380px;justify-self:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px;background:var(--panel);border:1px solid var(--line)}
+nav a:hover{border-color:var(--blueDeep)}
+nav a[aria-selected=true]{background:var(--blue);border-color:var(--blueDeep);font-weight:700}
+nav a.done::after{content:"✓";margin-left:8px;background:var(--olijf);border-radius:99px;padding:0 6px;font-weight:700}
+.prog{height:6px;background:var(--panel)}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+main>section[hidden]{display:none}
+main>section{min-height:60vh}
+.mhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-bottom:12px}
+.tag{font-size:14px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--blue);color:var(--ink)}
+.tag.t{background:var(--panel);font-weight:400}
+.lead{font-size:19px;color:var(--soft);margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:18px 0}
+.box{border-radius:10px;padding:16px 18px;background:var(--panel)}
+.box h3{margin-top:0;font-size:19px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.warn{background:var(--goud)}
+.note{background:var(--creme)}
+.good{background:var(--olijf)}
+.tip{background:var(--bruin)}
+.box.warn h3::before{content:"Let op: "}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:28px;position:relative;margin:6px 0}
+ul.check li::before{content:"";position:absolute;left:2px;top:.35em;width:14px;height:14px;border:2px solid var(--soft);border-radius:4px}
+ul.no{list-style:none;padding:0}ul.no li{padding-left:28px;position:relative;margin:6px 0}
+ul.no li::before{content:"×";position:absolute;left:4px;top:-.05em;font-weight:700;font-size:20px;color:var(--ink)}
+.steps{display:grid;margin:20px 0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:12px 10px;border-top:1px solid var(--line);max-width:none}
+.steps li b{font-size:17px}
+.steps li.now{background:var(--teal);border-radius:8px;border-top-color:transparent}
+@media(max-width:560px){.steps li{grid-template-columns:1fr;gap:2px}}
+.quiz{margin:22px 0;padding:18px;border-radius:10px;border:2px solid var(--blue);background:var(--bg)}
+.quiz h3{margin-top:0}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.quiz button:hover{border-color:var(--blueDeep)}
+.quiz button.right{background:var(--olijf);border-color:var(--olijf)}
+.quiz button.wrong{background:var(--terra);border-color:var(--terra)}
+.fb{min-height:1.2em}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Calibri,Carlito,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blueDeep);font-weight:700}
+.pane[hidden]{display:none}
+.prompt{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:16px 18px;margin:14px 0;font:15px/1.55 Consolas,ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{float:right;margin:0 0 8px 8px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--blueDeep);background:var(--blue);color:var(--ink);font:700 15px Calibri,Carlito,sans-serif;cursor:pointer}
+.done-row{margin-top:26px}
+.done-row label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}
+.done-row label:has(input:checked){background:var(--olijf);border-color:var(--olijf)}
+.done-row input{width:20px;height:20px;accent-color:#3A332E}
+.kompas{border:3px dashed var(--terra);border-radius:12px;padding:22px;background:var(--bg)}
+.slot{background:var(--panel);border-radius:8px;padding:12px 14px;color:var(--soft)}
+.slot b{color:var(--ink);display:block}
+.refl .row{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.refl .row p{margin:0}
+.scale{display:flex;gap:6px}
+.scale label{flex:1;text-align:center;cursor:pointer}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--panel)}
+.scale input:checked+span{background:var(--blue);border-color:var(--blueDeep)}
+.scale input:focus-visible+span{outline:3px solid var(--link);outline-offset:2px}
+@media(max-width:620px){.refl .row{grid-template-columns:1fr}}
+.result{margin-top:18px}
+.bar{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--blueDeep)}
+.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 28px;margin-top:16px}
+.src div h3{margin-top:10px}
+.src ul{padding-left:18px;margin:6px 0}.src li{margin:7px 0}
+.src small{color:var(--soft);display:block;font-size:15px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.pager button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Calibri,Carlito,sans-serif;cursor:pointer}
+.pager button.next{background:var(--blue);border-color:var(--blueDeep);font-weight:700;margin-left:auto}
+.grp{flex:none;align-self:center;font-size:14px;font-weight:700;color:var(--soft);padding:0 4px 0 12px}
+.grp:first-of-type{padding-left:4px}
+.doe{background:var(--teal)}
+.box.doe h3::before{content:"Doe-opdracht: "}
+.vlab{display:inline-block;background:var(--bruin);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:700}
+footer{background:var(--panel);color:var(--soft);font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.compass{max-width:300px}}
+@media(max-width:700px){header.band{padding-block:18px 22px}.compass{display:none}h1{font-size:34px}.hero p{font-size:17px;line-height:1.5}.facts{margin:12px 0 8px;gap:8px}.facts li{padding:6px 12px;font-size:14px}.facts li b{font-size:22px}.draft{font-size:13px;padding:6px 12px}}
+</style>
+</head>
+<body>
+<div class="draft">Concept ter bespreking. Nog niet vastgesteld.</div>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>AI-geletterd voor de klas</h1>
+<p>Een e-learning voor docenten, van groep 1 tot en met het examenjaar havo/vwo. Je leert wat AI is, wat het wel en niet kan, wat de wet van je vraagt en hoe je het verantwoord inzet in je les en je eigen werk.</p>
+<ul class="facts">
+<li><b>9</b>basismodules, voor iedereen</li>
+<li><b>±110</b>minuten basis</li>
+<li><b>4</b>verdiepingen, voor gevorderden</li>
+</ul>
+<p style="font-size:15px;margin-bottom:0">Opgebouwd langs de drie competenties van het Kennisnet-raamwerk AI-geletterdheid (kundig, kritisch, creatief), aangevuld met een vierde, zelf toegevoegde pijler: je eigen beroepspraktijk. Je voortgang wordt alleen in deze browser bewaard.</p>
+</div>
+<svg class="compass" viewBox="0 0 400 400" role="img" aria-label="Kompas met vier windrichtingen: kundig, kritisch, creatief en beroepspraktijk">
+<circle cx="206" cy="210" r="170" fill="#CFDFE8" opacity=".55"/>
+<circle cx="200" cy="200" r="170" fill="#ffffff"/>
+<circle cx="200" cy="200" r="170" fill="none" stroke="#E3ECF2" stroke-width="10"/>
+<circle cx="200" cy="200" r="140" fill="#FAFAF9"/>
+<path d="M200 200 m-140 0 a140 140 0 0 1 140 -140 L200 200z" fill="#F0F0F0"/>
+<path d="M200 200 m140 0 a140 140 0 0 1 -140 140 L200 200z" fill="#F0F0F0"/>
+<g stroke="#3A332E" stroke-width="3">
+<line x1="200" y1="62" x2="200" y2="80"/><line x1="200" y1="320" x2="200" y2="338"/>
+<line x1="62" y1="200" x2="80" y2="200"/><line x1="320" y1="200" x2="338" y2="200"/>
+</g>
+<g stroke="#6B625B" stroke-width="2">
+<line x1="298" y1="102" x2="286" y2="114"/><line x1="102" y1="102" x2="114" y2="114"/>
+<line x1="298" y1="298" x2="286" y2="286"/><line x1="102" y1="298" x2="114" y2="286"/>
+</g>
+<polygon points="200,88 222,200 200,212 178,200" fill="#F6E4D8"/>
+<polygon points="200,88 200,212 178,200" fill="#EAD6C8"/>
+<polygon points="200,312 222,200 200,188 178,200" fill="#E3ECF2"/>
+<polygon points="200,312 200,188 178,200" fill="#CFDFE8"/>
+<circle cx="200" cy="200" r="14" fill="#3A332E"/><circle cx="196" cy="196" r="4" fill="#ffffff" opacity=".7"/>
+<g font-family="Calibri, Carlito, sans-serif" font-weight="700" font-size="20" fill="#3A332E" text-anchor="middle">
+<text x="200" y="128">Kundig</text>
+<text x="200" y="290">Beroepspraktijk</text>
+<text x="118" y="206">Kritisch</text>
+<text x="282" y="206">Creatief</text>
+</g>
+</svg>
+</div>
+</header>
+
+<nav aria-label="Modules"><div class="scroll" id="nav" role="tablist"><a href="#start" role="tab" data-t="start">Start</a><span class="grp">Basis</span><a href="#wet" role="tab" data-t="wet" data-m="wet">1 De wet</a><a href="#werking" role="tab" data-t="werking" data-m="werking">2 Hoe AI werkt</a><a href="#kritisch" role="tab" data-t="kritisch" data-m="kritisch">3 Kritisch kijken</a><a href="#privacy" role="tab" data-t="privacy" data-m="privacy">4 Privacy</a><a href="#leren" role="tab" data-t="leren" data-m="leren">5 AI en leren</a><a href="#werk" role="tab" data-t="werk" data-m="werk">6 Je eigen werk</a><a href="#klas" role="tab" data-t="klas" data-m="klas">7 In de klas</a><a href="#toetsing" role="tab" data-t="toetsing" data-m="toetsing">8 Toetsing</a><a href="#kompas" role="tab" data-t="kompas" data-m="kompas">9 AI-kompas</a><span class="grp">Verdieping</span><a href="#v-vak" role="tab" data-t="v-vak" data-m="v-vak">V1 Per vak</a><a href="#v-ethiek" role="tab" data-t="v-ethiek" data-m="v-ethiek">V2 Ethiek</a><a href="#v-inclusie" role="tab" data-t="v-inclusie" data-m="v-inclusie">V3 Inclusie</a><a href="#v-voorloper" role="tab" data-t="v-voorloper" data-m="v-voorloper">V4 Voorloper</a><span class="grp">Afronden</span><a href="#reflectie" role="tab" data-t="reflectie">Zelfreflectie</a><a href="#bronnen" role="tab" data-t="bronnen">Bronnen</a></div><div class="prog"><i id="progbar"></i></div></nav>
+
+<main>
+<section class="mod band" id="start">
+<div class="wrap">
+<div class="mhead"><h2>Waarom deze e-learning</h2><span class="tag t">5 min</span></div>
+<p class="lead">AI zit al in je klas: in de apps van je leerlingen, in adaptieve leermiddelen, in zoekmachines en in je mailprogramma. De vraag is niet óf je ermee te maken krijgt, maar of je het snapt.</p>
+<div class="grid3">
+<div class="box"><h3>Wat je na afloop kunt</h3><ul class="check"><li>Uitleggen hoe een taalmodel tot een antwoord komt</li><li>AI-uitvoer controleren op fouten en vooroordelen</li><li>Bepalen welke gegevens je nooit in een AI-tool zet</li><li>AI inzetten bij lesvoorbereiding, met jouw oordeel als eindstation</li><li>Met leerlingen afspraken maken over AI bij opdrachten</li></ul></div>
+<div class="box"><h3>Hoe je werkt</h3><p>Elke module staat in een eigen tabblad, met uitleg, voorbeelden en een korte checkvraag. Blader met de tabbladen bovenaan of met de knoppen onderaan. Vink een module af als je klaar bent. Sluit af met de zelfreflectie: die laat zien waar je staat en waar je verder wilt.</p><p>De e-learning heeft twee lagen. De <b>basis</b> (module 1 tot en met 9) is voor iedereen. De <b>verdieping</b> (V1 tot en met V4) is voor wie al met AI werkt of collega's wil helpen. Je hoeft niet op volgorde te werken, maar module 1, 4 en 5 zijn voor iedereen verplichte kost.</p></div>
+<div class="box note"><h3>Wat dit niet is</h3><p>Geen juridisch advies en geen lijst met goedgekeurde tools. Welke tools je op jouw school mag gebruiken, staat in het AI-kompas (module 9) en bij je ICT- of privacycontactpersoon.</p></div>
+</div>
+<div class="box note"><h3>Hoe dit aansluit op het Kennisnet-raamwerk</h3><p>Het raamwerk AI-geletterdheid van Kennisnet (september 2026) kent drie competenties: <b>kundig</b>, <b>kritisch</b> en <b>creatief</b>, op drie niveaus (basis, gevorderd, expert). Op het basisniveau staan alleen kundig en kritisch: daar hoef je AI nog niet zelf toe te passen. Creatief begint bij gevorderd. De modules met het label creatief gaan dus al een stap verder dan het basisniveau.</p><p>De pijler <b>beroepspraktijk</b> (wet, privacy, toetsing, afspraken) is een eigen toevoeging van deze e-learning en geen competentie uit het raamwerk. De VO-raad meldde bij de lancering dat er een onderdeel over professioneel handelen bij komt, maar dat is nog niet uitgewerkt.</p></div>
+</div>
+</section>
+
+<section class="mod band" id="wet">
+<div class="wrap">
+<div class="mhead"><h2>1. Wat de wet van je school vraagt</h2><span class="tag">Beroepspraktijk</span><span class="tag t">10 min</span></div>
+<p class="lead">De Europese AI-verordening (AI Act) geldt voor iedere organisatie die AI gebruikt, dus ook voor schoolbesturen. In de wet heet de school dan een gebruiksverantwoordelijke.</p>
+
+<h3>AI-geletterdheid: artikel 4</h3>
+<p>Sinds 2 februari 2025 moeten organisaties die AI gebruiken maatregelen nemen voor de AI-geletterdheid van hun medewerkers. Op 27 juli 2026 is dat artikel aangepast door de Digital Omnibus (Verordening (EU) 2026/1744). De verplichting is nu <strong>de ontwikkeling van AI-geletterdheid ondersteunen</strong>. De wet zegt er uitdrukkelijk bij dat de school geen bepaald niveau per persoon hoeft te garanderen.</p>
+<div class="grid2">
+<div class="box good"><h3>Wat dat in de praktijk betekent</h3><ul><li>Het schoolbestuur moet aantoonbaar iets doen: training, afspraken, begeleiding. Deze e-learning is daar een onderdeel van.</li><li>Een certificaat is niet nodig. Bijhouden wie wat heeft gedaan is wel verstandig.</li><li>Het niveau hangt af van je rol en de tools die je gebruikt. Een docent die AI-feedback op toetsen gebruikt heeft meer kennis nodig dan iemand die alleen een vertaaltool opent.</li></ul></div>
+<div class="box warn"><h3>de verplichting is lichter, het risico niet</h3><p>Een lichtere wettekst is geen reden om minder te doen. De AVG blijft volledig gelden, en een docent die niet weet wat een tool met leerlinggegevens doet, vormt een privacyrisico. Ook leerlingen zelf vallen niet onder artikel 4: hun AI-geletterdheid loopt via de kerndoelen digitale geletterdheid.</p></div>
+</div>
+
+<h3>De tijdlijn die voor scholen telt</h3>
+<ol class="steps">
+<li><b>2 feb 2025</b><span>Verbod op emotieherkenning met AI in onderwijsinstellingen (op uitzonderingen voor medische of veiligheidsredenen na). Plicht tot AI-geletterdheid gaat in.</span></li>
+<li><b>27 jul 2026</b><span>Digital Omnibus in werking. Nieuwe, lichtere tekst van artikel 4.</span></li>
+<li><b>2 aug 2026</b><span>Transparantieregels (artikel 50) gaan in, zoals herkenbaarheid van door AI gemaakte beelden en deepfakes. Nationale toezichthouders kunnen handhaven.</span></li>
+<li class="now"><b>2 dec 2026</b><span>Nieuw verbod op AI-systemen die zonder toestemming realistische naaktbeelden of seksuele beelden van herkenbare personen maken. Relevant bij online pesten en sextortion onder leerlingen.</span></li>
+<li><b>1 aug 2027</b><span>Verwachte wettelijke ingangsdatum van de nieuwe kerndoelen digitale geletterdheid (po en vo). Scholen krijgen tot 2031 om ze in te voeren.</span></li>
+<li><b>2 dec 2027</b><span>Regels voor hoog-risico-AI in het onderwijs gaan in (was 2 augustus 2026).</span></li>
+</ol>
+
+<div class="box note"><h3>Hoog-risico-AI in het onderwijs</h3><p>De wet noemt AI als hoog risico wanneer die wordt gebruikt om:</p><ul><li>toelating of plaatsing van leerlingen te bepalen;</li><li>leerresultaten te beoordelen of het leerproces te sturen;</li><li>te bepalen welk onderwijsniveau iemand krijgt of aankan;</li><li>leerlingen tijdens toetsen te monitoren op fraude.</li></ul><p>Denk aan een systeem dat een schooladvies voorstelt of toetsen automatisch nakijkt. Voor zulke systemen gelden vanaf december 2027 strenge eisen, ook voor de school als gebruiker: menselijk toezicht, gebruik volgens de instructies en het bewaken van de werking. Laat zulke beslissingen dus nooit alleen aan een systeem over.</p></div>
+
+<div class="quiz" data-q>
+<h3>Checkvraag</h3>
+<p>Een collega zegt: "Sinds de Omnibus hoeven we niks meer aan AI-geletterdheid te doen." Klopt dat?</p>
+<button data-ok="0">Ja, de verplichting is geschrapt.</button>
+<button data-ok="1">Nee, de school moet nog steeds maatregelen nemen om AI-geletterdheid te ondersteunen, alleen hoeft ze geen niveau te garanderen.</button>
+<button data-ok="0">Nee, en iedere medewerker moet nu een certificaat halen.</button>
+<p class="fb" aria-live="polite" data-why="De verplichting bestaat nog. Wat verviel is de eis om een 'toereikend niveau' te waarborgen. Een certificaat is nooit verplicht geweest."></p>
+</div>
+<div class="box doe"><h3>maak je eigen AI-inventaris (10 minuten)</h3><p>Schrijf op welke AI-toepassingen jij deze week hebt gebruikt of je leerlingen hebt laten gebruiken. Denk ook aan verborgen AI: adaptieve leermiddelen, vertaalfuncties, automatische ondertiteling, slimme suggesties in je mail. Zet achter elke toepassing: wie heeft hem gekozen (ik, de school, de leverancier) en worden er leerlinggegevens in verwerkt? Neem je lijst mee naar het volgende teamoverleg.</p></div>
+<div class="done-row"><label><input type="checkbox" data-done="wet"> Module 1 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="werking">
+<div class="wrap">
+<div class="mhead"><h2>2. Hoe AI werkt, en waarom het zich vergist</h2><span class="tag">Kundig</span><span class="tag t">15 min</span></div>
+<p class="lead">Je hoeft geen programmeur te zijn. Je moet wel snappen dat een chatbot niet denkt of weet, maar voorspelt.</p>
+<div class="grid3">
+<div class="box"><h3>Generatieve AI</h3><p>Maakt nieuwe tekst, beeld, geluid of code. Voorbeelden: chatbots, beeldgeneratoren, AI in Word of Google Docs. Een taalmodel voorspelt steeds het meest waarschijnlijke volgende woord op basis van enorme hoeveelheden tekst.</p></div>
+<div class="box"><h3>Voorspellende en adaptieve AI</h3><p>Doet een voorspelling of kiest de volgende stap. Voorbeelden: adaptieve rekensoftware die de volgende opgave kiest, signaleringssystemen, aanbevelingen op YouTube en TikTok.</p></div>
+<div class="box"><h3>Herkennende AI</h3><p>Herkent patronen in beeld of geluid. Voorbeelden: spraak naar tekst, vertaalapps met camera, gezichtsherkenning om je telefoon te ontgrendelen.</p></div>
+</div>
+<h3>Vijf eigenschappen die je moet kennen</h3>
+<div class="grid2">
+<div class="box"><h3>Het klinkt zeker, ook als het fout is</h3><p>Een taalmodel verzint soms feiten, bronnen of citaten. Dat heet hallucineren. Het model kan het verschil tussen waar en waarschijnlijk niet zelf zien.</p></div>
+<div class="box"><h3>Het herhaalt vooroordelen</h3><p>AI leert van bestaande teksten en beelden, inclusief de vooroordelen daarin. Vraag een beeld van "een arts" en "een verpleegkundige" en kijk wie je krijgt.</p></div>
+<div class="box"><h3>Het is geen zoekmachine</h3><p>Sommige tools zoeken wel op internet, andere niet. Zonder bronvermelding weet je niet waar een antwoord vandaan komt of hoe actueel het is.</p></div>
+<div class="box"><h3>Hetzelfde vragen geeft andere antwoorden</h3><p>De uitvoer bevat toeval. Twee leerlingen met dezelfde vraag krijgen verschillende teksten. Dat maakt AI-detectie ook zo lastig.</p></div>
+<div class="box"><h3>Wat je invoert, kan worden bewaard</h3><p>Veel gratis tools gebruiken je invoer om het model verder te trainen, tenzij je dat uitzet of de school er afspraken over heeft gemaakt. Zie module 4.</p></div>
+</div>
+<div class="box note"><h3>Probeer het zelf (5 minuten)</h3><p>Vraag een chatbot naar een onderwerp uit je eigen vak waar je veel van weet, en vraag om drie bronnen. Controleer of de bronnen bestaan en of ze zeggen wat de chatbot beweert. Noteer wat je opvalt.</p></div>
+<div class="quiz" data-q>
+<h3>Checkvraag</h3>
+<p>Waarom geeft een chatbot soms een niet-bestaande bron?</p>
+<button data-ok="0">Omdat de database met bronnen niet up-to-date is.</button>
+<button data-ok="1">Omdat het model tekst voorspelt die op een bron lijkt, zonder te controleren of die bestaat.</button>
+<button data-ok="0">Omdat de gebruiker een fout in de vraag maakte.</button>
+<p class="fb" aria-live="polite" data-why="Een taalmodel heeft geen lijst met bronnen die het opzoekt. Het maakt tekst die plausibel klinkt, en een titel plus auteur plus jaartal is precies zo'n plausibel patroon."></p>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="werking"> Module 2 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="kritisch">
+<div class="wrap">
+<div class="mhead"><h2>3. Kritisch kijken naar wat AI maakt</h2><span class="tag">Kritisch</span><span class="tag t">10 min</span></div>
+<p class="lead">AI-uitvoer is een eerste versie, nooit een eindproduct. Controleren is jouw werk, en het werk dat je je leerlingen leert.</p>
+<div class="grid2">
+<div class="box good"><h3>De controlevragen</h3><ul class="check"><li><b>Klopt het?</b> Toets de kern aan wat je zelf weet of aan een betrouwbare bron.</li><li><b>Waar komt het vandaan?</b> Geen bron? Dan is het een bewering, geen feit.</li><li><b>Wie mist er?</b> Welk perspectief, welke groep of welke uitzondering ontbreekt?</li><li><b>Past het bij mijn leerlingen?</b> Niveau, taal, context en leeftijd.</li><li><b>Kan ik het uitleggen?</b> Als jij het niet kunt verantwoorden, gebruik het niet.</li></ul></div>
+<div class="box warn"><h3>deepfakes en nepbeelden</h3><p>Echte en nepbeelden zijn steeds moeilijker te onderscheiden. Vanaf augustus 2026 moeten makers AI-beelden herkenbaar maken, maar niet iedereen houdt zich daaraan. Leer leerlingen: wie heeft dit gemaakt, waarom, en wat zegt een tweede bron?</p><p>Ziet of hoort je een nepbeeld van een leerling of collega? Behandel het als (seksueel) grensoverschrijdend gedrag en volg het schoolprotocol.</p></div>
+</div>
+<div class="box warn"><h3>AI-detectors zijn onbetrouwbaar</h3><p>Tools die beloven te herkennen of een tekst door AI is geschreven, geven veel valse meldingen, vooral bij leerlingen die in hun tweede taal schrijven. Gebruik zo'n score nooit als bewijs. Een gesprek over het werk, tussenproducten en werk in de klas zeggen meer.</p></div>
+<div class="quiz" data-q>
+<h3>Checkvraag</h3>
+<p>Een AI-detector geeft 87% kans dat het verslag van een leerling door AI is geschreven. Wat doe je?</p>
+<button data-ok="0">Ik geef een onvoldoende; 87% is overtuigend.</button>
+<button data-ok="1">Ik ga met de leerling in gesprek over de inhoud en het proces, en zie de score hoogstens als aanleiding.</button>
+<button data-ok="0">Ik laat het verslag door een tweede detector controleren en volg de uitkomst.</button>
+<p class="fb" aria-live="polite" data-why="Detectiescores zijn kansschattingen met veel fouten. Een beslissing over een cijfer moet je kunnen onderbouwen met iets wat jij zelf hebt vastgesteld."></p>
+</div>
+<div class="box doe"><h3>vang de chatbot op een fout (15 minuten)</h3><ol><li>Vraag een chatbot een uitleg te schrijven over een onderwerp dat je deze periode geeft, op het niveau van je klas.</li><li>Markeer alles wat feitelijk fout, verouderd, te simpel of eenzijdig is.</li><li>Vraag de chatbot daarna: "Welke fouten of vereenvoudigingen zitten er in je eigen antwoord?" Vergelijk zijn antwoord met jouw markering.</li><li>Gebruik het resultaat in de klas: laat leerlingen dezelfde jacht doen.</li></ol></div>
+<div class="done-row"><label><input type="checkbox" data-done="kritisch"> Module 3 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="privacy">
+<div class="wrap">
+<div class="mhead"><h2>4. Privacy en veiligheid</h2><span class="tag">Beroepspraktijk</span><span class="tag t">15 min</span></div>
+<p class="lead">De belangrijkste regel van deze hele e-learning: gegevens van leerlingen en collega's gaan niet in een AI-tool waar de school geen afspraken mee heeft.</p>
+<div class="grid2">
+<div class="box warn"><h3>dit zet je nooit in een niet-goedgekeurde tool</h3><ul class="no"><li>Namen, foto's, stemmen of leerlingnummers</li><li>Cijfers, toetsresultaten, rapportgegevens</li><li>Gegevens over gezondheid, gedrag, gezinssituatie of zorg (OPP, dossiers, verslagen)</li><li>Gespreksverslagen, e-mails van ouders, incidentmeldingen</li><li>Wachtwoorden of vertrouwelijke schooldocumenten</li></ul></div>
+<div class="box good"><h3>Zo werk je wel veilig</h3><ul class="check"><li>Gebruik de tools die je schoolbestuur heeft goedgekeurd, met je schoolaccount.</li><li>Maak gegevens anoniem, en echt anoniem: "een leerling met dyslexie in 2A" kan in een kleine school al herleidbaar zijn.</li><li>Zet het gebruik van je invoer voor training uit waar dat kan.</li><li>Check de minimumleeftijd. Veel tools zijn pas vanaf 13 of 18 jaar toegestaan, of alleen met toestemming van ouders.</li><li>Twijfel je? Vraag het je privacycontactpersoon voordat je het doet.</li></ul></div>
+</div>
+<div class="box note"><h3>Waarom dit zo zwaar weegt</h3><p>Leerlingen zijn minderjarig en kunnen zelf niet overzien wat er met hun gegevens gebeurt. De school is verantwoordelijk volgens de AVG, ook als jij als docent een tool op eigen initiatief gebruikt. Een verwerkersovereenkomst regelt wat een leverancier met gegevens mag. Zonder die overeenkomst kan de school dat niet garanderen. De Autoriteit Persoonsgegevens publiceerde in juni 2026 een handreiking over generatieve AI en de AVG.</p></div>
+<div class="quiz" data-q>
+<h3>Checkvraag</h3>
+<p>Je wilt een chatbot laten helpen bij een lastige mail aan ouders over het gedrag van hun kind. Wat is de beste aanpak?</p>
+<button data-ok="0">De mail van de ouders plakken en vragen om een antwoord.</button>
+<button data-ok="0">Alleen de naam van het kind weglaten en de rest plakken.</button>
+<button data-ok="1">Zonder herleidbare details vragen om een opbouw of toon voor zo'n mail, en de echte mail zelf schrijven.</button>
+<p class="fb" aria-live="polite" data-why="Ook zonder naam kan een beschrijving van gedrag en situatie herleidbaar zijn. Vraag de tool om hulp bij vorm en toon; de inhoud vul je zelf in."></p>
+</div>
+<div class="box doe"><h3>check je eigen tools (10 minuten)</h3><p>Kies één AI-tool die je gebruikt. Zoek op: wat is de minimumleeftijd, wordt je invoer gebruikt voor training (en kun je dat uitzetten), en heeft je schoolbestuur er een verwerkersovereenkomst voor? Weet je het laatste niet, vraag het dan na. Vind je het antwoord niet, dan is dat ook een antwoord.</p></div>
+<div class="done-row"><label><input type="checkbox" data-done="privacy"> Module 4 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="leren">
+<div class="wrap">
+<div class="mhead"><h2>5. AI en leren: helpt het of hindert het?</h2><span class="tag">Kritisch</span><span class="tag">Beroepspraktijk</span><span class="tag t">15 min</span></div>
+<p class="lead">De belangrijkste vraag voor een docent is niet of AI een goed antwoord geeft, maar of de leerling er iets van leert. Dat is niet hetzelfde.</p>
+<div class="grid2">
+<div class="box"><h3>Beter werk is nog geen beter leren</h3><p>In een veldexperiment met bijna 1.000 leerlingen wiskunde in Turkse middelbare scholen deden leerlingen met een gewone chatbot het tijdens het oefenen 48% beter dan de controlegroep. Op de toets zonder AI scoorden ze 17% <em>slechter</em>. Een groep met een chatbot die als tutor was ingericht (hints, geen antwoorden) oefende 127% beter en scoorde op de toets gelijk aan de controlegroep (Bastani e.a., PNAS 2025).</p></div>
+<div class="box"><h3>Wat de OECD concludeert</h3><p>De OECD Digital Education Outlook 2026 trekt dezelfde lijn: leerlingen met algemene AI-tools leveren vaak beter werk, maar die winst verdwijnt of draait om zodra de AI wegvalt. Tools die didactisch zijn ontworpen laten duurzamer leereffect zien. Het risico heet <b>cognitief uitbesteden</b>: het denkwerk aan de machine laten, waardoor het leren niet plaatsvindt.</p></div>
+</div>
+<div class="box note"><h3>Leren kost moeite, en dat hoort zo</h3><p>Leren gebeurt als je zelf nadenkt, ophaalt, fouten maakt en verbetert. AI kan die moeite wegnemen. Dat voelt prettig, maar dan leert de leerling minder. Stel je bij elke inzet daarom één vraag: <b>neemt AI hier het denkwerk over dat de leerling juist moet doen?</b></p></div>
+<h3>Wanneer AI het leren helpt en wanneer het hindert</h3>
+<div class="grid2">
+<div class="box good"><h3>Helpt eerder</h3><ul><li>AI geeft hints of stelt vragen in plaats van antwoorden</li><li>De leerling maakt eerst zelf een poging, daarna feedback van AI</li><li>Oefenen met veel herhaling en directe feedback</li><li>Leerlingen beoordelen of verbeteren een AI-tekst</li><li>Uitleg op een ander niveau als opstap, niet als vervanging</li></ul></div>
+<div class="box warn"><h3>hindert eerder</h3><ul><li>AI levert het eindproduct dat de leerling zelf moet leren maken</li><li>Basisvaardigheden (lezen, schrijven, rekenen) worden uitbesteed voordat ze er zijn</li><li>De leerling kan het resultaat niet uitleggen of verdedigen</li><li>Snelheid wordt beloond boven begrip</li></ul></div>
+</div>
+<div class="box"><h3>Wat dit betekent voor jongere en zwakkere leerlingen</h3><p>Wie een vaardigheid nog niet beheerst, kan AI-fouten slechter herkennen en heeft meer te verliezen bij uitbesteden. Wees dus terughoudender naarmate leerlingen jonger zijn of een vaardigheid nog opbouwen. Dat betekent niet: verbieden. Het betekent: AI pas inzetten op een vaardigheid als de basis staat, en dan gericht.</p></div>
+<div class="box doe"><h3>doe de leerlingtest (15 minuten)</h3><p>Neem een opdracht die je leerlingen deze periode maken. Laat een chatbot hem uitvoeren. Hoeveel van wat jij wilde dat de leerling leert, heeft de chatbot nu gedaan? Pas de opdracht aan zodat het leren weer bij de leerling ligt, bijvoorbeeld door een tussenstap in de klas of een mondelinge toelichting.</p></div>
+<div class="quiz" data-q>
+<h3>Checkvraag</h3>
+<p>Leerlingen leveren met AI duidelijk betere verslagen in dan vorig jaar. Wat kun je daaruit concluderen?</p>
+<button data-ok="0">Dat AI het leren verbetert.</button>
+<button data-ok="1">Nog niets over hun leren; dat moet je zien aan wat ze zonder AI kunnen.</button>
+<button data-ok="0">Dat de opdracht te makkelijk was.</button>
+<p class="fb" aria-live="polite" data-why="Beter werk met hulp zegt iets over het product, niet over wat de leerling heeft geleerd. Het onderzoek laat zien dat die twee uit elkaar kunnen lopen."></p>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="leren"> Module 5 afgerond</label></div>
+</div>
+</section>
+<section class="mod band" id="werk">
+<div class="wrap">
+<div class="mhead"><h2>6. AI in je eigen werk</h2><span class="tag">Creatief</span><span class="tag">Beroepspraktijk</span><span class="tag t">15 min</span></div>
+<p class="lead">AI kan je tijd besparen bij voorbereiding en differentiatie. Jij blijft verantwoordelijk voor wat er de klas in gaat.</p>
+<div class="grid3">
+<div class="box good"><h3>Goed bruikbaar</h3><ul><li>Oefenvragen of voorbeelden op meerdere niveaus</li><li>Een tekst herschrijven naar een lager taalniveau</li><li>Ideeën voor een lesopening of werkvorm</li><li>Een rubric of beoordelingsmodel als startpunt</li><li>Een eerste opzet voor een nieuwsbrief of uitleg</li></ul></div>
+<div class="box note"><h3>Alleen met extra controle</h3><ul><li>Vakinhoudelijke uitleg (feiten checken)</li><li>Feedback op leerlingwerk (anoniem, en jij beslist)</li><li>Vertalingen voor ouders (laat een moedertaalspreker meelezen als het belangrijk is)</li></ul></div>
+<div class="box warn"><h3>niet aan AI overlaten</h3><ul><li>Cijfers geven of beslissen over een voldoende</li><li>Schooladvies, plaatsing of doorstroom</li><li>Signalen over welzijn of veiligheid beoordelen</li><li>Alles waarvoor je persoonsgegevens nodig hebt</li></ul></div>
+</div>
+<h3>Een goede opdracht geven</h3>
+<p>Een bruikbaar antwoord begint bij een duidelijke vraag. Geef de tool een rol, een doel, de context, de gewenste vorm en het niveau. Vraag daarna door: "korter", "meer voorbeelden uit het dagelijks leven", "wat klopt hier mogelijk niet?"</p>
+<div class="prompt" id="p1"><button class="copy" data-copy="p1t">Kopieer</button><span id="p1t">Je bent een ervaren docent aardrijkskunde in het vmbo.
+Maak 6 oefenvragen over de oorzaken van overstromingen in Nederland
+voor leerlingen in leerjaar 2 basis/kader.
+- 2 vragen kennis, 2 vragen begrip, 2 vragen toepassing
+- korte zinnen, taalniveau A2/B1, geen moeilijke woorden zonder uitleg
+- geef bij elke vraag het juiste antwoord en een veelgemaakte fout
+Zet onder de vragen welke feiten ik extra moet controleren.</span></div>
+<p style="font-size:14px;color:var(--soft)">Voorbeeldopdracht. Pas vak, niveau en onderwerp aan.</p>
+<div class="box tip"><h3>Tip: wees eerlijk over je eigen gebruik</h3><p>Gebruik je AI voor materiaal dat leerlingen of ouders krijgen? Zeg het, zeker als je het van leerlingen ook vraagt. Het is een voorbeeld van verantwoord gebruik, en het maakt afspraken met leerlingen geloofwaardiger.</p></div>
+<div class="box doe"><h3>maak één les echt beter (20 minuten)</h3><ol><li>Kies een les die je volgende week geeft.</li><li>Laat AI met de voorbeeldopdracht hierboven, aangepast aan je vak, materiaal op drie niveaus maken.</li><li>Verbeter het tot je het zelf zou durven uitdelen. Houd bij hoeveel tijd dat kostte.</li><li>Beoordeel eerlijk: heeft het tijd gescheeld, of alleen verschoven van maken naar controleren?</li></ol></div>
+<div class="done-row"><label><input type="checkbox" data-done="werk"> Module 6 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="klas">
+<div class="wrap">
+<div class="mhead"><h2>7. AI in de klas, per sector</h2><span class="tag">Kundig</span><span class="tag">Kritisch</span><span class="tag">Creatief</span><span class="tag t">15 min</span></div>
+<p class="lead">Wat past, verschilt sterk per leeftijd en niveau. Kies je eigen sector.</p>
+<div class="tabs" role="tablist" aria-label="Sector">
+<button role="tab" id="tab-po" aria-selected="true" aria-controls="pane-po">Primair onderwijs</button>
+<button role="tab" id="tab-ob" aria-selected="false" aria-controls="pane-ob">VO onderbouw</button>
+<button role="tab" id="tab-vmbo" aria-selected="false" aria-controls="pane-vmbo">Vmbo bovenbouw</button>
+<button role="tab" id="tab-hv" aria-selected="false" aria-controls="pane-hv">Havo/vwo bovenbouw</button>
+</div>
+<div class="pane" role="tabpanel" id="pane-po" aria-labelledby="tab-po">
+<div class="grid2">
+<div class="box"><h3>Wat je doet</h3><ul><li>Leerlingen werken niet zelfstandig met chatbots; de meeste tools hebben een minimumleeftijd van 13 jaar of hoger. De leerkracht bedient de tool klassikaal.</li><li>Laat zien dat een computer kan "raden": een spelletje met de woordvoorspelling op een telefoon werkt al.</li><li>Praat over aanbevelingen: waarom krijg jij andere filmpjes dan je buurman?</li><li>Laat een beeldgenerator een plaatje maken en zoek samen de fouten.</li></ul></div>
+<div class="box note"><h3>Let op</h3><ul><li>Adaptieve leermiddelen zijn ook AI. Kijk wat het systeem bepaalt en blijf zelf beslissen over niveau en aanpak.</li><li>Jonge kinderen schrijven snel menselijke eigenschappen toe aan een chatbot. Benoem dat het een programma is.</li><li>Betrek ouders: veel kinderen gebruiken thuis al AI via apps en spelletjes.</li></ul></div>
+</div>
+</div>
+<div class="pane" role="tabpanel" id="pane-ob" aria-labelledby="tab-ob" hidden>
+<div class="grid2">
+<div class="box"><h3>Wat je doet</h3><ul><li>Bespreek in de mentorles welke AI leerlingen al gebruiken (Snapchat, TikTok, huiswerkapps).</li><li>Laat leerlingen een AI-antwoord vergelijken met hun lesboek: wat klopt, wat mist?</li><li>Maak klassenafspraken: wanneer mag AI wel, wanneer niet, en hoe vermeld je het?</li></ul></div>
+<div class="box note"><h3>Let op</h3><ul><li>Leeftijdsgrenzen en ouderlijke toestemming: controleer die per tool voordat je leerlingen laat werken.</li><li>Aandacht voor deepfakes en nepnaaktbeelden: dit speelt al in de onderbouw. Verwijs naar het pestprotocol en de vertrouwenspersoon.</li></ul></div>
+</div>
+</div>
+<div class="pane" role="tabpanel" id="pane-vmbo" aria-labelledby="tab-vmbo" hidden>
+<div class="grid2">
+<div class="box"><h3>Wat je doet</h3><ul><li>Koppel AI aan het beroep: hoe gebruikt een monteur, kapper of zorgmedewerker AI? Nodig iemand uit het werkveld uit.</li><li>Gebruik AI als oefenpartner voor een sollicitatiegesprek of klantgesprek, met een goedgekeurde tool.</li><li>Laat leerlingen een moeilijke tekst door AI eenvoudiger maken en daarna controleren of de betekenis nog klopt.</li></ul></div>
+<div class="box note"><h3>Let op</h3><ul><li>Voor leerlingen met een lagere leesvaardigheid is AI een krachtig hulpmiddel, maar ook een risico: ze kunnen fouten minder goed zien. Bouw de controlestap expliciet in.</li><li>Maak bij praktijkopdrachten en het PTA duidelijk wat zelfstandig werk is.</li></ul></div>
+</div>
+</div>
+<div class="pane" role="tabpanel" id="pane-hv" aria-labelledby="tab-hv" hidden>
+<div class="grid2">
+<div class="box"><h3>Wat je doet</h3><ul><li>Laat leerlingen AI gebruiken voor brainstorm of feedback op een conceptversie, en vraag om een verantwoording van hun gebruik.</li><li>Bespreek ethiek: bias, auteursrecht, energieverbruik, macht van techbedrijven. Goed bruikbaar bij maatschappijleer, filosofie en levensbeschouwing.</li><li>Laat leerlingen een AI-tekst kritisch beoordelen als schrijfopdracht.</li></ul></div>
+<div class="box note"><h3>Let op</h3><ul><li>Profielwerkstuk en schoolexamens: leg in het PTA of examenreglement vast wat mag. Toets tussenproducten en houd voortgangsgesprekken.</li><li>Bij AI-gebruik als fraudevermoeden: een detector is geen bewijs (zie module 3).</li></ul></div>
+</div>
+</div>
+<div class="box"><h3>Een simpele afspraak voor elke opdracht</h3><p>Geef per opdracht aan welk niveau van AI-gebruik is toegestaan, bijvoorbeeld:</p>
+<ol class="steps">
+<li><b>Geen AI</b><span>Alles zelf, bijvoorbeeld bij toetsen of een eerste schrijfopdracht.</span></li>
+<li><b>AI om te oefenen</b><span>Uitleg, oefenvragen of feedback mag; het eindproduct maak je zelf.</span></li>
+<li><b>AI als hulp</b><span>AI mag meedenken of een opzet maken; je verbetert en vermeldt wat AI deed.</span></li>
+<li><b>AI als onderdeel</b><span>Werken met AI is het doel van de opdracht.</span></li>
+</ol>
+<p style="font-size:14px;color:var(--soft);margin:0">Voorbeeldindeling. Stem de definitieve versie af op het AI-kompas.</p></div>
+<div class="box doe"><h3>maak klassenafspraken (in de les, 20 minuten)</h3><p>Bespreek met je klas wanneer AI helpt en wanneer het leren in de weg zit. Laat leerlingen voorbeelden noemen uit hun eigen gebruik. Leg samen per soort opdracht vast welk van de vier niveaus hieronder geldt, en hang het op. Leerlingen houden zich beter aan afspraken die ze zelf hebben helpen maken.</p></div>
+<div class="done-row"><label><input type="checkbox" data-done="klas"> Module 7 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="toetsing">
+<div class="wrap">
+<div class="mhead"><h2>8. Toetsen en opdrachten in een tijd van AI</h2><span class="tag">Beroepspraktijk</span><span class="tag">Creatief</span><span class="tag t">15 min</span></div>
+<p class="lead">Elke opdracht die thuis wordt gemaakt, kan met AI worden gemaakt. Je kunt dat niet betrouwbaar opsporen. Je kunt je opdrachten wel zo ontwerpen dat het leren zichtbaar wordt.</p>
+<div class="grid2">
+<div class="box"><h3>Stap 1: wat wil je eigenlijk zien?</h3><p>Bepaal per opdracht wat de leerling moet laten zien: kennis, een vaardigheid, een proces of een eigen oordeel. Pas dan kies je of AI mag, en hoe. Gebruik daarvoor de vier niveaus uit module 7.</p></div>
+<div class="box"><h3>Stap 2: maak het proces zichtbaar</h3><ul><li>Tussenproducten inleveren en bespreken</li><li>Een deel van het werk in de klas laten maken</li><li>Een korte mondelinge toelichting: "leg uit waarom je dit zo hebt gedaan"</li><li>Een logboek of AI-verantwoording: wat vroeg je, wat nam je over, wat veranderde je?</li></ul></div>
+</div>
+<h3>Een opdracht herontwerpen: voorbeeld</h3>
+<ol class="steps">
+<li><b>Was</b><span>Schrijf thuis een betoog van 500 woorden over sociale media.</span></li>
+<li><b>Probleem</b><span>Een chatbot schrijft dit in tien seconden, en je ziet het verschil niet.</span></li>
+<li class="now"><b>Wordt</b><span>In de les: kies je standpunt en verzamel drie argumenten uit eigen ervaring. Thuis: laat AI een tegenbetoog schrijven. In de les: weerleg het tegenbetoog in je eigen woorden, zonder AI. Lever alle drie de stappen in.</span></li>
+</ol>
+<div class="grid2">
+<div class="box warn"><h3>schoolexamens en het PTA</h3><p>Voor vo-docenten: wat geldt als fraude bij AI-gebruik, moet in het examenreglement en het PTA staan, niet alleen in je eigen afspraken. Een vermoeden van fraude onderbouw je met wat je zelf hebt vastgesteld, nooit alleen met een detectorscore. Overleg bij twijfel met je examensecretaris.</p></div>
+<div class="box"><h3>AI bij het nakijken</h3><p>AI kan helpen bij feedback op leerlingwerk, mits het werk anoniem is en de tool is goedgekeurd. Het cijfer en de beslissing blijven bij jou. Systemen die leerresultaten zelf beoordelen, gelden vanaf december 2027 als hoog risico (module 1).</p></div>
+</div>
+<div class="box doe"><h3>herontwerp één opdracht (20 minuten)</h3><p>Pak een opdracht uit je PTA of jaarplanning. Bepaal wat de leerling moet laten zien, kies een AI-niveau en voeg minstens één zichtbaar processtap toe. Bespreek je herontwerp met een sectiegenoot.</p></div>
+<div class="quiz" data-q>
+<h3>Checkvraag</h3>
+<p>Welke aanpassing maakt een thuisopdracht het meest bestand tegen ongemerkt AI-gebruik?</p>
+<button data-ok="0">De opdracht langer maken.</button>
+<button data-ok="0">Leerlingen een verklaring laten tekenen dat ze geen AI gebruikten.</button>
+<button data-ok="1">Een deel in de klas laten maken en de leerling het eindproduct laten toelichten.</button>
+<p class="fb" aria-live="polite" data-why="Lengte en verklaringen veranderen niets aan wat AI kan. Een processtap in de klas en een toelichting laten zien wat de leerling zelf kan."></p>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="toetsing"> Module 8 afgerond</label></div>
+</div>
+</section>
+<section class="mod band" id="kompas">
+<div class="wrap">
+<div class="mhead"><h2>9. Het AI-kompas</h2><span class="tag">Beroepspraktijk</span><span class="tag t">10 min</span></div>
+<p class="lead">De gedragscode van het schoolbestuur voor het gebruik van AI. Hier staat wat je op jouw school mag, wat niet, en waar je terechtkunt.</p>
+<div class="kompas">
+<h3 style="margin-top:0">Plaatshouder: inhoud volgt na vaststelling van het AI-kompas</h3>
+<p>Deze module wordt gevuld met de definitieve tekst van het AI-kompas. Hieronder staat de voorgestelde indeling. De inhoud is bewust leeg gelaten.</p>
+<div class="box note"><h3>Conceptopzet beschikbaar</h3><p>Er is een <a href="ai-kompas.html">conceptopzet van het AI-kompas</a>. Die is <b>nog niet vastgesteld</b> en kan nog flink veranderen. Gebruik hem als bespreekstuk, niet als geldende regels.</p></div>
+<div class="grid3">
+<div class="slot"><b>Uitgangspunten en waarden</b>nog in te vullen</div>
+<div class="slot"><b>Wat mag wel</b>nog in te vullen</div>
+<div class="slot"><b>Wat mag niet</b>nog in te vullen</div>
+<div class="slot"><b>Goedgekeurde tools per sector</b>nog in te vullen</div>
+<div class="slot"><b>Afspraken met leerlingen en ouders</b>nog in te vullen</div>
+<div class="slot"><b>Melden, vragen en contactpersonen</b>nog in te vullen</div>
+</div>
+<p style="margin-bottom:0;margin-top:16px"><b>Opdracht bij deze module:</b> lees het AI-kompas en bespreek met een collega één situatie uit je eigen praktijk waarin je twijfelt. Wat zegt het kompas erover?</p>
+</div>
+<div class="done-row"><label><input type="checkbox" data-done="kompas"> Module 9 afgerond</label></div>
+</div>
+</section>
+
+<section class="mod band" id="v-vak">
+<div class="wrap">
+<div class="mhead"><h2>V1. Voorbeelden per vakgebied</h2><span class="vlab">Verdieping</span><span class="tag">Creatief</span><span class="tag t">20 min</span></div>
+<p class="lead">Kies je vakgebied. Elk voorbeeld laat zien hoe AI het leren kan versterken in plaats van overnemen, plus de valkuil die erbij hoort.</p>
+<div class="tabs" role="tablist" aria-label="Vakgebied">
+<button role="tab" id="tab-taal" aria-selected="true" aria-controls="pane-taal">Talen</button>
+<button role="tab" id="tab-exact" aria-selected="false" aria-controls="pane-exact">Rekenen en exact</button>
+<button role="tab" id="tab-mm" aria-selected="false" aria-controls="pane-mm">Mens en maatschappij</button>
+<button role="tab" id="tab-kunst" aria-selected="false" aria-controls="pane-kunst">Kunst en cultuur</button>
+<button role="tab" id="tab-beroep" aria-selected="false" aria-controls="pane-beroep">Beroepsgericht vmbo</button>
+<button role="tab" id="tab-pov" aria-selected="false" aria-controls="pane-pov">Groep 1 tot en met 8</button>
+</div>
+<div class="pane" role="tabpanel" id="pane-taal" aria-labelledby="tab-taal"><div class="grid2">
+<div class="box good"><h3>Zo versterk je het leren</h3><ul><li><b>Gespreksoefening:</b> leerlingen voeren een gesprek in de doeltaal met een chatbot die een rol speelt (winkelier, toerist). Daarna analyseren ze hun eigen fouten.</li><li><b>Tekst verbeteren:</b> de leerling schrijft zelf, vraagt AI om feedback op één aspect (bijvoorbeeld zinsbouw) en verbetert zelf.</li><li><b>Niveaus vergelijken:</b> laat AI dezelfde tekst op A2 en B2 schrijven en laat leerlingen de verschillen benoemen.</li></ul></div>
+<div class="box warn"><h3>valkuil</h3><p>Vertaal- en schrijftools nemen precies de vaardigheid over die je toetst. Bij schrijfvaardigheid moet de eerste versie zonder AI ontstaan.</p></div></div></div>
+<div class="pane" role="tabpanel" id="pane-exact" aria-labelledby="tab-exact" hidden><div class="grid2">
+<div class="box good"><h3>Zo versterk je het leren</h3><ul><li><b>Foutenjacht:</b> laat AI een som stap voor stap oplossen, met een fout erin. Leerlingen zoeken de fout.</li><li><b>Tutor-instelling:</b> laat leerlingen een chatbot gebruiken met de opdracht "geef alleen hints, nooit het antwoord". Dat sluit aan bij het onderzoek uit module 5.</li><li><b>Contextsommen:</b> laat AI opgaven maken in de leefwereld van je klas (sport, gamen, bijbaan).</li></ul></div>
+<div class="box warn"><h3>valkuil</h3><p>Chatbots maken nog steeds rekenfouten en presenteren die overtuigend. Onbegeleid gebruik bij oefenen leidde in het Turkse experiment tot lagere toetsscores.</p></div></div></div>
+<div class="pane" role="tabpanel" id="pane-mm" aria-labelledby="tab-mm" hidden><div class="grid2">
+<div class="box good"><h3>Zo versterk je het leren</h3><ul><li><b>Bronnenkritiek:</b> vergelijk een AI-samenvatting van een historische gebeurtenis met een primaire bron. Wat laat AI weg?</li><li><b>Perspectieven:</b> laat AI een gebeurtenis beschrijven vanuit twee groepen. Bespreek welke vooroordelen erin zitten.</li><li><b>Debat:</b> AI speelt de tegenpartij; leerlingen weerleggen de argumenten.</li></ul></div>
+<div class="box warn"><h3>valkuil</h3><p>AI geeft vaak een gladde middenpositie of een westers perspectief. Maak dat juist tot onderwerp van de les.</p></div></div></div>
+<div class="pane" role="tabpanel" id="pane-kunst" aria-labelledby="tab-kunst" hidden><div class="grid2">
+<div class="box good"><h3>Zo versterk je het leren</h3><ul><li><b>Wat is creativiteit?</b> Vergelijk een AI-beeld met werk van een kunstenaar en met eigen werk. Wat voegt een mens toe?</li><li><b>Schetsen als start:</b> AI maakt varianten van een eigen ontwerpidee; de leerling kiest, motiveert en werkt zelf uit.</li><li><b>Auteursrecht:</b> bespreek op wiens werk een beeldgenerator is getraind (zie V2).</li></ul></div>
+<div class="box warn"><h3>valkuil</h3><p>Het eigen maakproces is het leerdoel. AI-beelden als eindproduct vervangen dat proces.</p></div></div></div>
+<div class="pane" role="tabpanel" id="pane-beroep" aria-labelledby="tab-beroep" hidden><div class="grid2">
+<div class="box good"><h3>Zo versterk je het leren</h3><ul><li><b>Beroepspraktijk:</b> onderzoek hoe AI in de sector wordt gebruikt (planning in de logistiek, diagnose in de techniek, administratie in de zorg). Interview iemand uit het werkveld.</li><li><b>Klantgesprek oefenen:</b> een chatbot speelt een lastige klant; de leerling oefent en reflecteert.</li><li><b>Werkinstructie:</b> laat AI een werkinstructie schrijven, leerlingen testen die in de praktijk en verbeteren hem.</li></ul></div>
+<div class="box warn"><h3>valkuil</h3><p>Praktische vaardigheden leer je met je handen. AI ondersteunt de theorie en de reflectie, niet het vak zelf.</p></div></div></div>
+<div class="pane" role="tabpanel" id="pane-pov" aria-labelledby="tab-pov" hidden><div class="grid2">
+<div class="box good"><h3>Zo versterk je het leren</h3><ul><li><b>Onder- en middenbouw:</b> klassikaal ontdekken wat een computer wel en niet "snapt". Laat de klas instructies geven aan een AI-tekenprogramma en kijk wat er gebeurt.</li><li><b>Bovenbouw:</b> een werkstuk met de vraag "klopt dit?": de leerkracht laat AI een tekst maken, de klas controleert hem met boeken en websites.</li><li><b>Mediawijsheid:</b> nepfoto's herkennen als vast onderdeel van de lessen digitale geletterdheid.</li></ul></div>
+<div class="box warn"><h3>valkuil</h3><p>Leerlingen in het po gebruiken chatbots niet zelfstandig (leeftijdsgrenzen). Alles loopt via de leerkracht.</p></div></div></div>
+<p style="font-size:14px;color:var(--soft)">Voorbeeldaanpakken als inspiratie, geen bewezen methodes. Bespreek in je sectie wat werkt.</p>
+<div class="done-row"><label><input type="checkbox" data-done="v-vak"> Verdieping V1 afgerond</label></div>
+</div>
+</section>
+<section class="mod band" id="v-ethiek">
+<div class="wrap">
+<div class="mhead"><h2>V2. Ethiek: de vragen achter de tool</h2><span class="vlab">Verdieping</span><span class="tag">Kritisch</span><span class="tag t">20 min</span></div>
+<p class="lead">AI-geletterdheid gaat ook over de vraag of je iets moet willen, niet alleen of het kan. Deze onderwerpen kun je zelf doordenken en met oudere leerlingen bespreken.</p>
+<div class="grid2">
+<div class="box"><h3>Auteursrecht en eigenaarschap</h3><p>Beeld- en taalmodellen zijn getraind op werk van makers, vaak zonder hun toestemming. Of AI-uitvoer zelf auteursrechtelijk beschermd is, is juridisch nog onzeker. Zonder eigen creatieve keuzes van een mens waarschijnlijk niet. Praktisch: upload geen beschermd lesmateriaal of methodeteksten in tools die invoer gebruiken voor training.</p></div>
+<div class="box"><h3>Duurzaamheid</h3><p>AI-modellen draaien in datacenters die veel stroom en koelwater gebruiken. Een AI-vraag kost meer energie dan een gewone zoekopdracht. Schattingen per vraag lopen sterk uiteen. Stel jezelf de vraag of AI voor deze taak echt nodig is.</p></div>
+<div class="box"><h3>Afhankelijkheid en macht</h3><p>De bekendste AI-tools komen van een handvol grote, meest Amerikaanse bedrijven. Wat gebeurt er met het onderwijs als voorwaarden, prijzen of beschikbaarheid veranderen? Dit speelt ook in het landelijke debat over digitale autonomie van het onderwijs.</p></div>
+<div class="box"><h3>Gelijke kansen</h3><p>Leerlingen met betaalde AI-abonnementen of hulp van thuis hebben voordeel. Leerlingen met minder taalvaardigheid of digitale vaardigheid lopen meer risico op fouten. Houd daar rekening mee bij huiswerk en toetsing.</p></div>
+<div class="box"><h3>Menselijke relatie</h3><p>Leerlingen gebruiken chatbots ook als gesprekspartner of vriend. Sommige apps zijn ontworpen om je zo lang mogelijk vast te houden. Bespreek dit in mentorlessen, en wees alert op leerlingen die zich terugtrekken.</p></div>
+<div class="box"><h3>Bias en uitsluiting</h3><p>AI kan groepen benadelen, bijvoorbeeld bij taalgebruik, namen of afkomst. In het onderwijs telt dat zwaar bij alles wat leerlingen beoordeelt of indeelt. Dat is ook waarom de wet die toepassingen hoog risico noemt.</p></div>
+</div>
+<div class="box doe"><h3>voer het gesprek (in de les of met je team, 20 minuten)</h3><p>Kies één onderwerp. Formuleer een stelling, bijvoorbeeld: "Een school mag leerlingen niet verplichten een AI-tool van een Amerikaans techbedrijf te gebruiken." Laat voor- en tegenstanders argumenten verzamelen. Sluit af met: wat betekent dit voor onze afspraken?</p></div>
+<div class="done-row"><label><input type="checkbox" data-done="v-ethiek"> Verdieping V2 afgerond</label></div>
+</div>
+</section>
+<section class="mod band" id="v-inclusie">
+<div class="wrap">
+<div class="mhead"><h2>V3. AI en inclusie: kansen en risico's</h2><span class="vlab">Verdieping</span><span class="tag">Beroepspraktijk</span><span class="tag t">15 min</span></div>
+<p class="lead">Voor leerlingen met een ondersteuningsbehoefte kan AI drempels wegnemen. Juist bij deze groep zijn de privacyrisico's en het risico op uitbesteden ook het grootst.</p>
+<div class="grid2">
+<div class="box good"><h3>Kansen</h3><ul><li><b>Dyslexie en leesproblemen:</b> voorlezen, teksten vereenvoudigen, spraak naar tekst.</li><li><b>NT2 en nieuwkomers:</b> uitleg in de eigen taal als brug naar het Nederlands, of woordenlijsten op maat.</li><li><b>Structuur:</b> een opdracht in kleine stappen opdelen voor leerlingen die dat lastig vinden.</li><li><b>Communicatie met ouders:</b> berichten in eenvoudig Nederlands of een andere taal, met controle door een moedertaalspreker als het belangrijk is.</li></ul></div>
+<div class="box warn"><h3>risico's</h3><ul><li>Gegevens over ondersteuning, diagnoses en het OPP zijn bijzonder gevoelig. Die gaan nooit in een AI-tool.</li><li>Een hulpmiddel kan een vaardigheid vervangen die de leerling juist moet ontwikkelen. Leg in het plan vast wat compensatie is en wat oefening.</li><li>Vertalingen zijn niet altijd correct, zeker bij nuance of vakbegrippen.</li></ul></div>
+</div>
+<div class="box note"><h3>Speciaal (voortgezet) onderwijs</h3><p>Heeft je schoolbestuur ook scholen voor so en vso? Daar spelen leeftijd, wilsbekwaamheid en kwetsbaarheid sterker. Afspraken voor deze scholen vragen extra aandacht. Of het AI-kompas daar een apart deel voor krijgt, is nog een open keuze.</p></div>
+<div class="box doe"><h3>bekijk één leerling (15 minuten, zonder namen)</h3><p>Denk aan een leerling met een ondersteuningsbehoefte. Welke AI-hulp kan voor deze leerling een drempel wegnemen? Waar zou die hulp het leren juist overnemen? Bespreek het met de intern begeleider of zorgcoördinator voordat je iets inzet.</p></div>
+<div class="done-row"><label><input type="checkbox" data-done="v-inclusie"> Verdieping V3 afgerond</label></div>
+</div>
+</section>
+<section class="mod band" id="v-voorloper">
+<div class="wrap">
+<div class="mhead"><h2>V4. Voorloper zijn: collega's meenemen</h2><span class="vlab">Verdieping</span><span class="tag">Beroepspraktijk</span><span class="tag t">20 min</span></div>
+<p class="lead">Ben je verder dan de meeste collega's? Dan is je grootste bijdrage niet je eigen gebruik, maar hoe je anderen op weg helpt. Dat vraagt iets anders dan enthousiasme.</p>
+<div class="grid2">
+<div class="box"><h3>Ga uit van waar collega's staan</h3><p>Een deel van je team gebruikt AI dagelijks, een deel nooit, en een deel is er principieel tegen. Alle drie de groepen hebben een punt. Begin bij hun vragen en zorgen, niet bij jouw favoriete tool.</p></div>
+<div class="box"><h3>Laat zien, niet vertellen</h3><p>Eén concreet voorbeeld uit je eigen vak of les overtuigt meer dan een presentatie over mogelijkheden. Laat ook zien wat níet werkte. Dat maakt het geloofwaardig.</p></div>
+<div class="box"><h3>Weet wat je niet weet</h3><p>Gevorderd gebruik maakt je nog geen expert in privacy, wetgeving of didactiek. Verwijs door naar de privacycontactpersoon, de examensecretaris of de werkgroep AI als dat nodig is.</p></div>
+<div class="box"><h3>Wees zelf het voorbeeld</h3><p>Houd je aan het AI-kompas, ook als je technisch meer kunt. Gebruik geen niet-goedgekeurde tools met leerlingen, hoe goed ze ook zijn. Voorlopers die regels negeren, maken het lastiger voor de rest.</p></div>
+</div>
+<h3>Wat werkt bij teamleren</h3>
+<ol class="steps">
+<li><b>Klein beginnen</b><span>Twee of drie collega's die samen één ding uitproberen, bijvoorbeeld feedback met AI.</span></li>
+<li><b>Samen evalueren</b><span>Wat leverde het op voor leerlingen, niet alleen voor ons? Wat kostte het?</span></li>
+<li><b>Delen</b><span>Een kort voorbeeld in het teamoverleg, met materiaal dat anderen direct kunnen gebruiken.</span></li>
+<li><b>Vastleggen</b><span>Goede voorbeelden en afspraken terugkoppelen aan de werkgroep AI, zodat ze bestuursbreed bruikbaar worden.</span></li>
+</ol>
+<div class="box doe"><h3>plan één teammoment (20 minuten voorbereiding)</h3><p>Gebruik de PowerPoint voor een teamsessie uit de Kennisnet-toolkit (zie bronnen), of de checkvragen en doe-opdrachten uit deze e-learning. Kies één doe-opdracht om samen te doen, en plan een vervolg na vier weken.</p></div>
+<div class="done-row"><label><input type="checkbox" data-done="v-voorloper"> Verdieping V4 afgerond</label></div>
+</div>
+</section>
+<section class="band" id="reflectie">
+<div class="wrap refl">
+<h2>Zelfreflectie: waar sta je?</h2>
+<p class="lead">Geef bij elke uitspraak aan hoe goed die bij je past. 1 = nog niet, 4 = ik kan het een collega uitleggen. Er is geen goed of fout; het gaat om je volgende stap.</p>
+<div id="rows"></div>
+<div class="result box" id="res" hidden></div>
+</div>
+</section>
+
+<section class="band" id="bronnen">
+<div class="wrap">
+<h2>Bronnen en verder lezen</h2>
+<p class="lead">Juridische informatie gecontroleerd op 12 december 2026. Wetgeving en tools veranderen snel; check bij twijfel de bron zelf.</p>
+<div class="src">
+<div><h3>Wetgeving (EU)</h3><ul>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/nld">AI-verordening (EU) 2024/1689</a><small>Oorspronkelijke tekst, EUR-Lex</small></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:02024R1689-20260727">Geconsolideerde AI-verordening per 27 juli 2026</a><small>Inclusief de Omnibus-wijzigingen, EUR-Lex</small></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/nld">Digital Omnibus inzake AI, Verordening (EU) 2026/1744</a><small>Wijzigt onder meer artikel 4, EUR-Lex</small></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">AI Literacy: vragen en antwoorden</a><small>Europese Commissie (Engels), bijgewerkt na de Omnibus</small></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/library/living-repository-foster-learning-and-exchange-ai-literacy">Living repository AI-geletterdheid</a><small>Voorbeelden van organisaties, Europese Commissie (Engels)</small></li>
+</ul></div>
+<div><h3>Kennisnet</h3><ul>
+<li><a href="https://www.kennisnet.nl/artificial-intelligence/werken-met-het-raamwerk-ai-geletterdheid/">Werken met het raamwerk AI-geletterdheid</a><small>Raamwerk voor po en vo, september 2026</small></li>
+<li><a href="https://www.kennisnet.nl/app/uploads/AI-geletterdheid-Raamwerk-compleet.pdf">Raamwerk AI-geletterdheid, volledige versie (pdf)</a></li>
+<li><a href="https://www.kennisnet.nl/app/uploads/AI-geletterdheid_Zelfevaluatie.pdf">Zelfevaluatie basisniveau (pdf)</a></li>
+<li><a href="https://www.kennisnet.nl/artificial-intelligence/voldoen-aan-de-ai-verordening/">Voldoen aan de AI-verordening</a></li>
+<li><a href="https://www.kennisnet.nl/artificial-intelligence/privacy-en-ai-hier-moeten-scholen-op-letten/">Privacy en AI: hier moeten scholen op letten</a></li>
+<li><a href="https://www.kennisnet.nl/artificial-intelligence/schoolafspraken-over-het-gebruik-van-generatieve-ai/">Schoolafspraken over generatieve AI</a></li>
+</ul></div>
+<div><h3>Toezicht en privacy</h3><ul>
+<li><a href="https://www.autoriteitpersoonsgegevens.nl/system/files?file=2025-01%2FAan+de+slag+met+AI-geletterdheid.pdf">Aan de slag met AI-geletterdheid (pdf)</a><small>Autoriteit Persoonsgegevens, januari 2025</small></li>
+<li><a href="https://www.autoriteitpersoonsgegevens.nl/system/files?file=2025-10%2FVerder+bouwen+aan+AI-geletterdheid.pdf">Verder bouwen aan AI-geletterdheid (pdf)</a><small>Autoriteit Persoonsgegevens, oktober 2025</small></li>
+<li><a href="https://www.autoriteitpersoonsgegevens.nl/system/files?file=2026-07%2FHandreiking+generatieve+AI+en+de+AVG_Autoriteit+Persoonsgegevens_0.pdf">Handreiking generatieve AI en de AVG (pdf)</a><small>Autoriteit Persoonsgegevens, juni 2026</small></li>
+</ul></div>
+<div><h3>Onderzoek en praktijk</h3><ul>
+<li><a href="https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education">Without guardrails, generative AI can harm education</a><small>Samenvatting van Bastani e.a., PNAS 2025 (Engels)</small></li>
+<li><a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html">OECD Digital Education Outlook 2026</a><small>Over generatieve AI en leren (Engels)</small></li>
+<li><a href="https://www.onderwijskennis.nl/kennisbank/slimmer-leren-met-ai">Slimmer leren met AI</a><small>Onderwijskennis.nl (NKO)</small></li>
+<li><a href="https://www.onderwijskennis.nl/themas/ai-geletterdheid-van-docenten">AI-geletterdheid van docenten</a><small>Onderwijskennis.nl, Nationaal Kennisinstituut Onderwijs (NKO, voorheen NRO). Let op: gericht op mbo en ho</small></li>
+<li><a href="https://www.nko.nl/digitalisering-en-technologische-ontwikkelingen">NKO: digitalisering en technologische ontwikkelingen</a></li>
+<li><a href="https://www.ru.nl/nolai">Nationaal Onderwijslab AI (NOLAI)</a><small>Onderzoek met scholen in po en vo</small></li>
+</ul></div>
+<div><h3>Curriculum en overheid</h3><ul>
+<li><a href="https://www.slo.nl/thema/meer/actualisatie-kerndoelen-examenprogramma/actualisatie-kerndoelen/definitieve-conceptkerndoelen-digitale/">Kerndoelen digitale geletterdheid</a><small>SLO, nog niet wettelijk vastgesteld</small></li>
+<li><a href="https://www.rijksoverheid.nl/themas/onderwijs/digitalisering-onderwijs/digitale-geletterdheid-op-school">Digitale geletterdheid op school</a><small>Rijksoverheid</small></li>
+<li><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels">Kabinet zet stap met toezicht op Europese AI-regels</a><small>Rijksoverheid, april 2026: conceptwet over toezicht</small></li>
+<li><a href="https://ondernemersplein.overheid.nl/wetten-en-regels/ai-act/">Regels voor het werken met veilige AI</a><small>Overheid.nl, uitleg AI Act</small></li>
+</ul></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0">Concept e-learning AI-geletterdheid voor docenten, versie 0.6, 12 december 2026 (basis en verdieping). Werkversie ter bespreking. Deze e-learning is geen juridisch advies.</p>
+</div></footer>
+
+<script>
+{
+const K='ai-elearning-v1';
+let st={done:{},refl:{}};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&typeof s==='object')st={done:s.done||{},refl:s.refl||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const mods=['wet','werking','kritisch','privacy','leren','werk','klas','toetsing','kompas'];
+const prog=()=>{const n=mods.filter(m=>st.done[m]).length;document.getElementById('progbar').style.width=(n/mods.length*100)+'%';
+document.querySelectorAll('#nav a[data-m]').forEach(a=>a.classList.toggle('done',!!st.done[a.dataset.m]))};
+document.querySelectorAll('[data-done]').forEach(cb=>{cb.checked=!!st.done[cb.dataset.done];cb.addEventListener('change',()=>{st.done[cb.dataset.done]=cb.checked;save();prog()})});
+prog();
+
+document.querySelectorAll('[data-q]').forEach(q=>{const fb=q.querySelector('.fb');
+q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+q.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));
+const ok=b.dataset.ok==='1';b.classList.add(ok?'right':'wrong');
+fb.textContent=(ok?'Goed. ':'Niet helemaal. ')+fb.dataset.why}))});
+
+const ids=[...document.querySelectorAll('#nav [data-t]')].map(a=>a.dataset.t);
+const names={};document.querySelectorAll('#nav [data-t]').forEach(a=>{names[a.dataset.t]=a.textContent;a.setAttribute('aria-controls',a.dataset.t)});
+ids.forEach((id,i)=>{const s=document.getElementById(id);s.setAttribute('role','tabpanel');
+const w=s.querySelector('.wrap'),p=document.createElement('div');p.className='pager';
+p.innerHTML=(i?`<button data-go="${ids[i-1]}">Vorige: ${names[ids[i-1]]}</button>`:'')+(i<ids.length-1?`<button class="next" data-go="${ids[i+1]}">Volgende: ${names[ids[i+1]]}</button>`:'');
+w.appendChild(p)});
+const go=(id,scroll)=>{if(!ids.includes(id))id='start';
+ids.forEach(x=>{document.getElementById(x).hidden=x!==id;const a=document.querySelector(`#nav [data-t="${x}"]`);a.setAttribute('aria-selected',x===id);a.tabIndex=x===id?0:-1});
+const a=document.querySelector(`#nav [data-t="${id}"]`);a.parentElement.scrollLeft=a.offsetLeft-40;
+const sec=document.getElementById(id),nh=document.querySelector('nav').offsetHeight;
+if(scroll&&sec.getBoundingClientRect().top<nh){
+const y=sec.getBoundingClientRect().top+window.scrollY-nh;window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+const r=sec.getBoundingClientRect().top;if(r<nh-2||r>nh+40)sec.scrollIntoView({block:'start',behavior:'instant'})}};
+document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)return;e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);go(a.dataset.t,true)});
+document.getElementById('nav').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=ids.indexOf(document.activeElement.dataset.t);if(i<0)return;
+const n=ids[(i+(e.key==='ArrowRight'?1:ids.length-1))%ids.length];history.replaceState(null,'','#'+n);go(n,true);document.querySelector(`#nav [data-t="${n}"]`).focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;history.replaceState(null,'','#'+b.dataset.go);go(b.dataset.go,true)});
+addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+go(location.hash.slice(1),false);
+
+document.querySelectorAll('.tabs').forEach(tl=>{
+const tabs=[...tl.querySelectorAll('[role=tab]')];
+const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{
+if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}})});
+pick(tabs[0]);});
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+const t=document.getElementById(b.dataset.copy).textContent;
+try{await navigator.clipboard.writeText(t);b.textContent='Gekopieerd'}catch(e){b.textContent='Selecteer en kopieer zelf'}
+setTimeout(()=>b.textContent='Kopieer',2000)}));
+
+const items=[
+['Ik kan in eigen woorden uitleggen hoe een chatbot tot een antwoord komt.','Kundig'],
+['Ik herken AI in de tools en apps die ik en mijn leerlingen gebruiken.','Kundig'],
+['Ik controleer AI-uitvoer standaard op fouten, ontbrekende perspectieven en vooroordelen.','Kritisch'],
+['Ik kan leerlingen leren hoe ze een nepbeeld of verzonnen bron herkennen.','Kritisch'],
+['Ik gebruik AI om lesmateriaal te maken of te differentiëren, en pas het daarna zelf aan.','Creatief'],
+['Ik kan een duidelijke opdracht (prompt) geven en doorvragen tot het resultaat bruikbaar is.','Creatief'],
+['Ik weet welke gegevens ik nooit in een AI-tool zet en welke tools op mijn school zijn toegestaan.','Beroepspraktijk'],
+['Ik maak per opdracht duidelijk wat leerlingen wel en niet met AI mogen doen.','Beroepspraktijk']];
+const rows=document.getElementById('rows');
+rows.innerHTML=items.map((it,i)=>`<div class="row"><p><span class="tag" style="margin-right:8px">${it[1]}</span>${it[0]}</p><div class="scale" role="radiogroup" aria-label="Score uitspraak ${i+1}">${[1,2,3,4].map(v=>`<label><input type="radio" name="r${i}" id="r${i}v${v}" value="${v}"><span>${v}</span></label>`).join('')}</div></div>`).join('');
+const adv={Kundig:'Herlees module 2 en doe de proef met een vakvraag en drie bronnen.',Top:'Je scoort overal hoog. Kijk naar verdieping V4: hoe neem je collega\'s mee?',Kritisch:'Herlees module 3 en 5 en oefen de controlevragen met één AI-antwoord per week. Verder? Neem verdieping V2 over ethiek.',Creatief:'Neem module 6 door en probeer de voorbeeldopdracht voor je eigen vak. Verder? Neem verdieping V1 met voorbeelden per vak.',Beroepspraktijk:'Neem module 1, 4, 8 en 9 door en vraag je privacycontactpersoon welke tools zijn goedgekeurd. Verder? Neem verdieping V3 en V4.'};
+const res=document.getElementById('res');
+const show=()=>{const dom={};items.forEach((it,i)=>{const v=st.refl['r'+i];if(v){(dom[it[1]]=dom[it[1]]||[]).push(+v)}});
+const keys=Object.keys(dom);if(!keys.length){res.hidden=true;return}
+const avg=k=>dom[k].reduce((a,b)=>a+b,0)/dom[k].length;
+const order=['Kundig','Kritisch','Creatief','Beroepspraktijk'].filter(k=>dom[k]);
+let low=order.slice().sort((a,b)=>avg(a)-avg(b))[0];if(order.length===4&&avg(low)>=3.5)low='Top';
+res.hidden=false;
+res.innerHTML='<h3 style="margin-top:0">Jouw beeld</h3>'+order.map(k=>`<div><b>${k}</b> ${avg(k).toFixed(1)} van 4<div class="bar"><i style="width:${avg(k)/4*100}%"></i></div></div>`).join('')+
+`<p><b>Volgende stap:</b> ${adv[low]}</p><p style="font-size:14px;color:var(--soft);margin-bottom:0">Wil je verder? Vul de zelfevaluatie van Kennisnet in (zie bronnen) en bespreek de uitkomst met je leidinggevende of in je team.</p>`};
+items.forEach((_,i)=>{const v=st.refl['r'+i];if(v){const el=document.getElementById(`r${i}v${v}`);if(el)el.checked=true}});
+rows.addEventListener('change',e=>{const t=e.target;if(t.name){st.refl[t.name]=t.value;save();show()}});
+show();
+}
+</script>
+</body>
+</html>
