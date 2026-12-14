@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zelfevaluatie AI op school</title>
+<meta name="claude:search" content="Korte zelfevaluatie AI-geletterdheid voor deelnemers aan een werksessie in het primair en voortgezet onderwijs. Je kiest bij elf vragen wat je echt doet met AI, ziet je profiel per competentie (kundig, kritisch, creatief, toepassen op school) en kopieert dat om te delen. Een groepsoverzicht toont geplakte profielen naast elkaar. Rustig wit, lichtgrijs en pastelblauw, zoals een online vragenlijst.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+--bg:#FFFFFF;--panel:#FAFAF9;--line:#F0F0F0;--blue:#E3ECF2;--blueDeep:#CFDFE8;
+--ink:#3A332E;--soft:#6B625B;--link:#1F4D78;
+--creme:#FCF8F3;--goud:#F7F0DA;--olijf:#E8ECDE;--terra:#F6E4D8;--teal:#DEECE8;--bruin:#EEE8E4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:20px;margin:0 0 .4em}
+p,li{max-width:72ch}a{color:var(--link)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero p{font-size:19px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{background:var(--bg);border-radius:10px;padding:8px 14px;font-size:15px}
+.facts b{display:block;font-size:26px;line-height:1.1}
+.box{border-radius:10px;padding:16px 18px;background:var(--panel)}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.note{background:var(--bg)}.warn{background:var(--goud)}.good{background:var(--olijf)}.tealb{background:var(--teal)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav button{flex:none;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px Calibri,Carlito,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--blue);border-color:var(--blueDeep);font-weight:700}
+.prog{height:6px;background:var(--panel)}.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+section[hidden]{display:none}
+.dom{margin:28px 0 6px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.dom h2{margin:0}.dom span{color:var(--soft)}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.q legend{font-weight:700;font-size:19px;padding:0 4px}
+.q .sub{color:var(--soft);margin:2px 0 10px;font-size:16px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;margin:6px 0;border-radius:8px;background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.opt:hover{border-color:var(--blueDeep)}
+.opt input{width:20px;height:20px;margin:3px 0 0;accent-color:#1F4D78}
+.opt b{font-size:14px;color:var(--soft);font-weight:700;display:block}
+.opt:has(input:checked){background:var(--blue);border-color:var(--blueDeep)}
+.skip{background:var(--bg);font-size:15px;color:var(--soft)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:14px 0}
+label.f{display:grid;gap:4px;font-weight:700;font-size:16px}
+input[type=text],select,textarea{font:16px Calibri,Carlito,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--blueDeep);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-within{outline:3px solid var(--link);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--blueDeep);background:var(--blue);color:var(--ink);font:700 16px Calibri,Carlito,sans-serif;cursor:pointer}
+.btn.q2{background:var(--panel);border-color:var(--line);font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.bars{display:grid;gap:12px;margin:18px 0}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,110px);gap:12px;align-items:center}
+.bar .t{height:26px;background:var(--panel);border-radius:6px;position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--blueDeep);border-radius:6px}
+.bar .t s{position:absolute;top:0;bottom:0;width:1px;background:var(--bg);text-decoration:none}
+.bar b{font-size:18px}
+@media(max-width:560px){.bar{grid-template-columns:1fr minmax(0,90px)}.bar .t{grid-column:1/-1;grid-row:2}}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;padding:0;list-style:none}
+.scale li{background:var(--panel);border-radius:8px;padding:8px 10px;font-size:15px}
+.scale li b{display:block}
+@media(max-width:600px){.scale{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:18px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700}
+td.c{text-align:center;font-weight:700;min-width:38px}
+.l0{background:var(--panel);color:var(--soft)}.l1{background:var(--blue)}.l2{background:var(--blueDeep)}.l3{background:var(--teal)}.lx{background:var(--bg);color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin:10px 0}
+.legend span{padding:3px 10px;border-radius:99px}
+.msg{min-height:1.4em;color:var(--soft);font-size:15px}
+footer{background:var(--panel);font-size:15px;color:var(--soft)}
+@media(max-width:700px){header.band{padding-block:18px 22px}h1{font-size:32px}.hero{gap:14px}.hero p{font-size:17px;line-height:1.5}.facts{margin-top:12px;gap:8px}.facts li{padding:6px 12px;font-size:14px}.facts b{font-size:22px}header .note{padding:12px 14px;font-size:15px}header .note h3{font-size:18px;margin-top:0}header .note ul{padding-left:18px;margin-bottom:0}header .note li{line-height:1.45}h1{font-size:30px;margin-bottom:.35em}.hero p{line-height:1.45;margin-top:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hero">
+ <div>
+  <h1>Waar sta jij met AI op school?</h1>
+  <p>Een korte zelfevaluatie voor een werksessie over AI-geletterdheid in het po en vo. Je kiest bij elke vraag wat je <b>echt doet</b>, niet wat je zou kunnen of wilt. Zo weten we van elkaar wie waar staat en wie wie kan helpen.</p>
+  <ul class="facts"><li><b>11</b>vragen</li><li><b>± 10 min</b>invullen</li><li><b>0</b>gegevens opgeslagen of verstuurd</li></ul>
+ </div>
+ <div class="box note">
+  <h3>Zo vul je het eerlijk in</h3>
+  <ul>
+   <li>Tel alleen wat je de <b>afgelopen zes maanden</b> echt hebt gedaan.</li>
+   <li>Kies de optie die je <b>met een voorbeeld</b> zou kunnen laten zien.</li>
+   <li>Twijfel je tussen twee opties? <b>Kies de lagere.</b></li>
+   <li>Elke optie bouwt voort op de vorige. Vraag past niet bij je rol? Kies "Sla over".</li>
+  </ul>
+ </div>
+</div></header>
+
+<nav aria-label="Onderdelen"><div class="scroll" role="tablist">
+ <button role="tab" id="t-in" aria-selected="true" data-v="in">1. Invullen</button>
+ <button role="tab" id="t-pr" aria-selected="false" data-v="pr">2. Mijn profiel</button>
+ <button role="tab" id="t-gr" aria-selected="false" data-v="gr">3. Groepsoverzicht</button>
+ <button role="tab" id="t-ov" aria-selected="false" data-v="ov">Privacy en verantwoording</button>
+</div><div class="prog"><i id="bar"></i></div></nav>
+
+<main>
+<section id="v-in" class="band"><div class="wrap">
+ <div class="box warn"><b>Vrijwillig.</b> Je hoeft dit niet in te vullen en je bepaalt zelf wat je deelt. Niets wordt opgeslagen of verstuurd: je antwoorden staan alleen in dit browservenster en zijn weg als je het sluit. Een voornaam of initialen is genoeg.</div>
+ <div class="fields">
+  <label class="f">Naam of initialen <input type="text" id="nm" maxlength="40" autocomplete="off"></label>
+  <label class="f">Rol <select id="rol"><option value="">Kies</option><option>Leraar</option><option>ICT-coördinator / i-coach</option><option>Schoolleider</option><option>Intern begeleider / zorg</option><option>Staf / bestuursbureau</option><option>Anders</option></select></label>
+  <label class="f">Sector <select id="sec"><option value="">Kies</option><option>PO</option><option>VO</option><option>SO/VSO</option><option>Bovenschools</option></select></label>
+ </div>
+ <div id="qs"></div>
+ <fieldset class="q"><legend>Tot slot (optioneel)</legend>
+  <div class="fields">
+   <label class="f">Hier kan ik anderen mee helpen <textarea id="help" maxlength="300"></textarea></label>
+   <label class="f">Dit wil ik in de sessie leren of uitzoeken <textarea id="leer" maxlength="300"></textarea></label>
+  </div>
+ </fieldset>
+ <div class="row"><button class="btn" id="toPr">Bekijk mijn profiel</button><span class="msg" id="cnt"></span></div>
+</div></section>
+
+<section id="v-pr" class="band" hidden><div class="wrap">
+ <h2>Mijn profiel</h2>
+ <p class="msg" id="prMsg"></p>
+ <div class="bars" id="bars"></div>
+ <ul class="scale">
+  <li class="l0"><b>Start</b>nog niet of nauwelijks gedaan</li>
+  <li class="l1"><b>Basis</b>begrijpt het en gebruikt het af en toe</li>
+  <li class="l2"><b>Gevorderd</b>zet het doelbewust en kritisch in</li>
+  <li class="l3"><b>Expert</b>ontwerpt, bouwt of leidt anderen</li>
+ </ul>
+ <div class="grid2">
+  <div class="box good"><h3>Sterk</h3><ul id="sterk"></ul></div>
+  <div class="box"><h3>Volgende stap</h3><ul id="groei"></ul></div>
+ </div>
+ <h3>Delen in de sessie</h3>
+ <p>Kopieer de tekst hieronder en plak die waar de gespreksleider om vraagt, bijvoorbeeld in de chat van de sessie. De regel die begint met <b>Code:</b> is nodig voor het groepsoverzicht. Haal weg wat je niet wilt delen.</p>
+ <textarea id="out" readonly aria-label="Jouw profiel als tekst" style="min-height:220px"></textarea>
+ <div class="row"><button class="btn" id="cp">Kopieer profiel</button><button class="btn q2" id="dl" hidden>Download als tekstbestand</button><span class="msg" id="cpMsg"></span></div>
+</div></section>
+
+<section id="v-gr" class="band" hidden><div class="wrap">
+ <h2>Groepsoverzicht</h2>
+ <p>Voor de gespreksleider. Plak hieronder de gedeelde profielen (alles tegelijk mag, de pagina zoekt de regels met <b>Code:</b>). Het overzicht staat alleen op dit scherm en verdwijnt als je de pagina sluit.</p>
+ <textarea id="paste" placeholder="Plak hier de profielen van de deelnemers"></textarea>
+ <div class="row"><button class="btn" id="mk">Maak overzicht</button><button class="btn q2" id="mine">Voeg mijn eigen profiel toe</button><button class="btn q2" id="clr">Wis</button><span class="msg" id="grMsg"></span></div>
+ <div class="legend"><span class="l0">0 Start</span><span class="l1">1 Basis</span><span class="l2">2 Gevorderd</span><span class="l3">3 Expert</span><span class="lx">– overgeslagen</span></div>
+ <div class="scroll"><table id="tab"></table></div>
+ <div class="grid2" id="match"></div>
+</div></section>
+
+<section id="v-ov" class="band" hidden><div class="wrap">
+ <h2>Privacy en verantwoording</h2>
+ <div class="grid2">
+  <div class="box"><h3>Waarom geen centrale verzameling?</h3>
+   <p>Technisch kan het: de pagina kan antwoorden centraal opslaan. We doen het bewust niet. Een overzicht van wat medewerkers wel en niet kunnen, met naam, is een verwerking van personeelsgegevens onder de AVG. Dan heb je een doel, grondslag, bewaartermijn en een verwerkersovereenkomst met de aanbieder nodig, en die is er voor dit platform niet namens het schoolbestuur. Voor een eenmalige kennismaking is dat te zwaar en te riskant.</p>
+   <p>Daarom: alles blijft in je eigen browser. Jij kiest of en wat je deelt, op het moment zelf.</p></div>
+  <div class="box"><h3>Afspraken voor de sessie</h3>
+   <ul><li>Deelname en delen zijn vrijwillig. Niet delen heeft geen gevolgen.</li>
+   <li>Het profiel is voor kennismaking en taakverdeling. Het wordt <b>niet</b> gebruikt voor beoordeling of de gesprekscyclus.</li>
+   <li>De gespreksleider bewaart het groepsoverzicht niet en vraagt deelnemers gedeelde profielen na de sessie uit de chat te verwijderen.</li>
+   <li>Zet in de vrije tekst geen gegevens over leerlingen of anderen.</li></ul></div>
+  <div class="box"><h3>Waar is dit op gebaseerd?</h3>
+   <p>De vragen over kundig, kritisch en creatief volgen het <a href="https://www.kennisnet.nl/app/uploads/AI-geletterdheid-Raamwerk-compleet.pdf">Raamwerk AI-geletterdheid voor het po en vo van Kennisnet (september 2026)</a>, met de niveaus basis, gevorderd en expert. "Toepassen op school" is een eigen toevoeging voor deze sessie en geen onderdeel van het raamwerk.</p>
+   <p>Kennisnet heeft ook een eigen <a href="https://www.kennisnet.nl/app/uploads/AI-geletterdheid_Zelfevaluatie.pdf">zelfevaluatie</a>, maar die meet alleen het basisniveau met "ik kan"-uitspraken. Hier beschrijft elke optie gedrag, zodat de voorlopers in de groep beter van elkaar te onderscheiden zijn.</p></div>
+  <div class="box"><h3>Grenzen van deze meting</h3>
+   <p>Het blijft een zelfbeoordeling: overschatting is minder, niet weg. Het profiel is een gemiddelde per competentie, dus kijk ook naar de losse vragen. In het raamwerk begint creatief pas op gevorderd niveau. Het expertniveau gaat over AI zelf ontwerpen en bouwen. Dat de meeste deelnemers daar niet zitten, is normaal.</p></div>
+ </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Concept voor een werksessie AI-geletterdheid, december 2026. Gebaseerd op het Kennisnet-raamwerk AI-geletterdheid (september 2026).</div></footer>
+
+<script>
+{
+const Q=[
+{d:"Kundig",id:"K1",t:"Uitleggen hoe AI werkt",s:"Begrijpen hoe AI tot een uitkomst komt.",o:[
+"Ik heb nog nooit aan iemand uitgelegd hoe een AI-chatbot een antwoord maakt.",
+"Ik heb in eigen woorden uitgelegd dat een taalmodel waarschijnlijke woorden voorspelt en daardoor overtuigend fout kan zijn.",
+"Ik heb met een eigen voorbeeld laten zien waarom de uitkomst verandert door de vraag, de context, het model of de trainingsdata.",
+"Ik heb zelf een AI-model of -assistent ingericht, getraind of gekoppeld aan eigen bronnen, en kan uitleggen wat er technisch gebeurt."]},
+{d:"Kundig",id:"K2",t:"AI effectief inzetten",s:"Een tool kiezen en goed aansturen.",o:[
+"Ik typ een vraag en neem het antwoord over of laat het liggen.",
+"Ik geef context en een doel mee, bijvoorbeeld de groep, het niveau en de vorm die ik wil.",
+"Ik stuur bij in meerdere rondes, geef voorbeelden, kies de tool die bij de taak past en laat AI weg als het niet helpt.",
+"Ik heb herbruikbare instructies, een eigen assistent of een vaste werkstroom gemaakt die ik of anderen steeds gebruiken."]},
+{d:"Kritisch",id:"C1",t:"Uitkomsten controleren",s:"Fouten, bronnen en vooroordelen.",o:[
+"Ik controleer AI-uitkomsten zelden.",
+"Ik lees uitkomsten na op duidelijke fouten voordat ik ze gebruik.",
+"Ik controleer feiten en bronnen tegen andere bronnen en heb aantoonbaar een fout of vooroordeel gevonden en verbeterd.",
+"Ik heb een AI-toepassing op school beoordeeld op eerlijkheid of vooroordelen en mijn oordeel op papier gedeeld."]},
+{d:"Kritisch",id:"C2",t:"Verantwoord gebruik en privacy",s:"Gegevens, toegestane tools, AI-gebruik vermelden.",o:[
+"Ik weet niet precies welke AI-tools op school mogen en wat je er niet in mag zetten.",
+"Ik zet nooit gegevens van leerlingen of collega's in een tool die niet is goedgekeurd, en ik vermeld het als ik AI heb gebruikt.",
+"Ik controleer bij een nieuwe tool zelf de voorwaarden (opslag, training op invoer, leeftijdsgrens, verwerkersovereenkomst) voordat ik hem gebruik of aanraad.",
+"Ik heb meegewerkt aan een DPIA, een toolbeoordeling of afspraken over AI-gebruik voor school of bestuur."]},
+{d:"Kritisch",id:"C3",t:"Impact op leren en samenleving",s:"Wat AI doet met leerlingen, eerlijkheid en milieu.",o:[
+"Ik heb nog niet met anderen gesproken over wat AI doet met het leren van leerlingen.",
+"Ik heb met collega's of leerlingen gesproken over gevolgen van AI, zoals voor leren, eerlijkheid, milieu of werk.",
+"Ik heb bewust gekozen om AI voor een taak niet te gebruiken, omdat het het leren of zelf nadenken ondermijnt, en kan dat onderbouwen.",
+"Ik heb ethische afwegingen uitgewerkt in een stuk, lesmateriaal of beleidsvoorstel dat anderen gebruiken."]},
+{d:"Creatief",id:"R1",t:"Denken met AI",s:"AI als sparringpartner.",o:[
+"Ik gebruik AI niet om ideeën te bedenken of te toetsen.",
+"Ik heb AI gebruikt om ideeën of voorbeelden te laten bedenken.",
+"Ik laat AI mijn eigen plan bekritiseren, tegenargumenten of alternatieven geven, en maak daarna zelf de keuze.",
+"Ik heb samen met AI een nieuwe lesvorm, aanpak of oplossing ontworpen en die met anderen uitgeprobeerd en bijgesteld."]},
+{d:"Creatief",id:"R2",t:"Maken met AI",s:"Iets maken, van werkblad tot eigen tool.",o:[
+"Ik heb nog niets met AI gemaakt.",
+"Ik heb met AI een eenvoudig product gemaakt, zoals een werkblad, quiz, tekst of afbeelding.",
+"Ik maak geregeld materiaal met AI dat ik aanpas en hergebruik, of laat leerlingen in een opdracht met AI samenwerken.",
+"Ik heb zelf een AI-toepassing gebouwd, zoals een chatbot, app of no-code tool, die op school gebruikt wordt."]},
+{d:"Op school",id:"S1",t:"Eigen werk",s:"Voorbereiding, feedback, administratie, communicatie.",o:[
+"Ik gebruik AI niet in mijn eigen werk.",
+"Ik heb AI een paar keer voor mijn werk gebruikt.",
+"Ik gebruik AI elke week voor vaste taken en weet bij welke taken het tijd of kwaliteit oplevert en bij welke niet.",
+"AI zit vast in mijn werkwijze en ik heb beschreven hoe, zodat collega's het kunnen overnemen."]},
+{d:"Op school",id:"S2",t:"In de klas",s:"Lessen, opdrachten, afspraken met leerlingen.",o:[
+"In mijn lessen speelt AI geen rol en ik heb er geen afspraken over gemaakt.",
+"Ik heb met leerlingen besproken wat AI is of wat wel en niet mag.",
+"Ik heb een les of opdracht gegeven met duidelijke afspraken over hoeveel AI leerlingen mogen gebruiken.",
+"Ik heb een lessenreeks of leerlijn over AI ontworpen en gegeven, of collega's gebruiken mijn materiaal."]},
+{d:"Op school",id:"S3",t:"Beleid",s:"Afspraken, protocol, implementatie.",o:[
+"Ik ken het AI-beleid of de AI-afspraken van mijn school of mijn schoolbestuur niet.",
+"Ik ken de afspraken en houd me eraan.",
+"Ik heb inbreng geleverd op AI-beleid of afspraken, bijvoorbeeld in een werkgroep, sectie of MR.",
+"Ik heb AI-beleid, een protocol of een implementatieplan (mee) geschreven of ingevoerd."]},
+{d:"Op school",id:"S4",t:"Collega's meenemen",s:"Delen, scholen, begeleiden.",o:[
+"Ik heb collega's nog niet geholpen met AI.",
+"Ik deel af en toe tips of voorbeelden met collega's.",
+"Ik heb een workshop, demo of intervisie over AI gegeven of georganiseerd.",
+"Ik begeleid collega's of een team structureel, bijvoorbeeld via een traject of netwerk, en kan laten zien wat het opleverde."]}];
+const D=["Kundig","Kritisch","Creatief","Op school"];
+const DS={Kundig:"Omgaan met AI: begrijpen en gebruiken",Kritisch:"AI verantwoord en kritisch inzetten",Creatief:"Denken en maken met AI","Op school":"Eigen toevoeging: eigen werk, klas, beleid en collega's"};
+const LV=["Start","Basis","Gevorderd","Expert"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let html="",cur="";
+Q.forEach(q=>{
+ if(q.d!==cur){cur=q.d;html+=`<div class="dom"><h2>${q.d}</h2><span>${DS[q.d]}</span></div>`}
+ html+=`<fieldset class="q"><legend>${q.t}</legend><p class="sub">${q.s} Wat past het best bij wat je nu doet?</p>`+
+ q.o.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${i}"><span><b>${LV[i]}</b>${o}</span></label>`).join("")+
+ `<label class="opt skip"><input type="radio" name="${q.id}" value="x"><span>Sla over of past niet bij mijn rol</span></label></fieldset>`});
+$("#qs").innerHTML=html;
+const val=id=>{const r=document.querySelector(`input[name=${id}]:checked`);return r?r.value:null};
+const lvl=a=>a==null?"–":a<.5?LV[0]:a<1.5?LV[1]:a<2.5?LV[2]:LV[3];
+function avg(codes,d){const v=Q.map((q,i)=>q.d===d?codes[i]:"x").filter(c=>c!=="x").map(Number);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function count(){const n=Q.filter(q=>val(q.id)!==null).length;$("#bar").style.width=(n/Q.length*100)+"%";$("#cnt").textContent=`${n} van ${Q.length} vragen beantwoord`;return n}
+document.addEventListener("change",e=>{if(e.target.type==="radio")count()});
+const clean=s=>s.replace(/[;\s]+/g," ").trim();
+function build(){
+ const codes=Q.map(q=>val(q.id)??"x");
+ const n=count();
+ $("#prMsg").textContent=n<Q.length?`Je hebt ${n} van ${Q.length} vragen beantwoord. Niet beantwoorde vragen tellen als overgeslagen.`:"";
+ $("#bars").innerHTML=D.map(d=>{const a=avg(codes,d);return `<div class="bar"><span>${d}</span><div class="t"><i style="width:${a==null?0:a/3*100}%"></i><s style="left:33.3%"></s><s style="left:66.6%"></s></div><b>${lvl(a)}${a==null?"":` <small>(${a.toFixed(1).replace(".",",")})</small>`}</b></div>`}).join("");
+ const st=Q.filter((q,i)=>codes[i]>=2).map((q,i)=>q), gr=Q.filter((q,i)=>codes[i]!=="x"&&codes[i]<=1);
+ const sIdx=Q.map((q,i)=>i).filter(i=>codes[i]!=="x"&&+codes[i]>=2), gIdx=Q.map((q,i)=>i).filter(i=>codes[i]!=="x"&&+codes[i]<=1);
+ $("#sterk").innerHTML=sIdx.length?sIdx.map(i=>`<li>${Q[i].t} (${LV[codes[i]]})</li>`).join(""):"<li>Nog geen onderdeel op gevorderd of hoger.</li>";
+ $("#groei").innerHTML=gIdx.length?gIdx.map(i=>`<li>${Q[i].t}: ${esc(Q[i].o[+codes[i]+1])}</li>`).join(""):(!sIdx.length?"<li>Nog geen vragen beantwoord. Vul eerst de vragen in om je groeipunten te zien.</li>":sIdx.length<Q.length?"<li>Alle beantwoorde onderdelen staan op gevorderd of hoger. Beantwoord ook de overgeslagen vragen voor een volledig beeld.</li>":"<li>Overal gevorderd of hoger. Kijk wie je in de groep kunt helpen.</li>");
+ const nm=clean($("#nm").value)||"Anoniem",rol=clean($("#rol").value),sec=clean($("#sec").value);
+ const t=["AI-profiel werksessie AI-geletterdheid",
+ `Naam: ${nm}${rol?" | Rol: "+rol:""}${sec?" | Sector: "+sec:""}`,
+ D.map(d=>`${d}: ${lvl(avg(codes,d))}`).join(" | "),
+ `Sterk: ${sIdx.map(i=>Q[i].t).join(", ")||"geen"}`];
+ const h=$("#help").value.trim(),l=$("#leer").value.trim();
+ if(h)t.push("Kan helpen met: "+h.replace(/\s+/g," "));
+ if(l)t.push("Wil leren: "+l.replace(/\s+/g," "));
+ t.push(`Code: AIP1;${nm};${rol};${sec};${codes.join("")}`);
+ $("#out").value=t.join("\n");
+ return codes;
+}
+function show(v){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));["in","pr","gr","ov"].forEach(x=>$("#v-"+x).hidden=x!==v);if(v==="pr")build();scrollTo({top:$("header").offsetHeight,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
+$("#toPr").addEventListener("click",()=>show("pr"));
+$("#cp").addEventListener("click",async()=>{build();const o=$("#out");try{await navigator.clipboard.writeText(o.value);$("#cpMsg").textContent="Gekopieerd."}catch(e){o.focus();o.select();$("#cpMsg").textContent="Kopiëren werd geweigerd. De tekst is geselecteerd: druk op Ctrl+C (Mac: Cmd+C)."}});
+let dl=null;
+(async()=>{try{dl=window.claude?await window.claude.use("downloads"):null}catch(e){dl=null}if(dl)$("#dl").hidden=false})();
+$("#dl").addEventListener("click",async()=>{build();try{await dl.save({filename:"ai-profiel.txt",data:$("#out").value});$("#cpMsg").textContent="Opgeslagen."}catch(e){$("#cpMsg").textContent="Downloaden lukte niet. Gebruik Kopieer profiel."}});
+function parse(txt){const out=[],re=/AIP1;([^;\n]*);([^;\n]*);([^;\n]*);([0-3x]{11})/g;let m;while(m=re.exec(txt))out.push({n:m[1].trim()||"Anoniem",r:m[2].trim(),s:m[3].trim(),c:m[4].split("")});return out}
+function overview(){
+ const P=parse($("#paste").value);
+ if(!P.length){$("#tab").innerHTML="";$("#match").innerHTML="";$("#grMsg").textContent="Geen regels met Code: gevonden.";return}
+ $("#grMsg").textContent=`${P.length} profiel${P.length>1?"en":""} gevonden.`;
+ const cell=c=>`<td class="c ${c==="x"?"lx":"l"+c}">${c==="x"?"–":c}</td>`;
+ $("#tab").innerHTML=`<thead><tr><th>Naam</th><th>Rol, sector</th>${D.map(d=>`<th>${d}</th>`).join("")}${Q.map(q=>`<th title="${q.t}">${q.id}</th>`).join("")}</tr></thead><tbody>`+
+ P.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc([p.r,p.s].filter(Boolean).join(", "))}</td>${D.map(d=>{const a=avg(p.c,d);return `<td class="${a==null?"lx":"l"+Math.min(3,Math.round(a))}">${lvl(a)}</td>`}).join("")}${p.c.map(cell).join("")}</tr>`).join("")+
+ `</tbody><tfoot><tr><td colspan="${6+Q.length}" style="color:var(--soft)">${Q.map(q=>`${q.id} ${q.t}`).join(" · ")}</td></tr></tfoot>`;
+ $("#match").innerHTML=Q.map((q,i)=>{const hi=P.filter(p=>p.c[i]!=="x"&&+p.c[i]>=2).map(p=>esc(p.n)),lo=P.filter(p=>p.c[i]!=="x"&&+p.c[i]<=1).map(p=>esc(p.n));
+  return `<div class="box"><h3>${q.id} ${q.t}</h3><p><b>Kan helpen:</b> ${hi.join(", ")||"niemand op gevorderd"}<br><b>Wil groeien:</b> ${lo.join(", ")||"niemand"}</p></div>`}).join("");
+}
+$("#mk").addEventListener("click",overview);
+$("#mine").addEventListener("click",()=>{build();$("#paste").value=($("#paste").value?$("#paste").value+"\n":"")+$("#out").value;overview()});
+$("#clr").addEventListener("click",()=>{$("#paste").value="";$("#tab").innerHTML="";$("#match").innerHTML="";$("#grMsg").textContent=""});
+count();
+}
+</script>
+</body>
+</html>
