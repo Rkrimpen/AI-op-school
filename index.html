@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI op school</title>
+<meta name="description" content="Werkversies over AI-geletterdheid in het primair en voortgezet onderwijs: een AI-kompas, een e-learning voor docenten en een korte zelfevaluatie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--panel:#FAFAF9;--line:#F0F0F0;--blue:#E3ECF2;--blueDeep:#CFDFE8;--ink:#3A332E;--soft:#6B625B;--link:#1F4D78;--goud:#F7F0DA;--olijf:#E8ECDE;--teal:#DEECE8;--terra:#F6E4D8}
+*{box-sizing:border-box;min-width:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.4vw,52px)}
+h2{font-size:24px;font-weight:700;font-family:Calibri,Carlito,sans-serif;margin:0 0 .3em}
+p{max-width:70ch}
+a{color:var(--link);text-underline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--terra);text-align:center;padding:8px 16px;font-weight:700;font-size:15px}
+header{background:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px}
+.compass{width:100%;max-width:300px;justify-self:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:12px;padding:22px 22px 18px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.card:hover,.card:focus-visible{border-color:var(--blueDeep)}
+.card:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.card p{margin:0 0 14px;flex:1}
+.card span{font-weight:700;color:var(--link)}
+.k{background:var(--olijf)}.e{background:var(--goud)}.z{background:var(--teal)}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--bg);margin-bottom:10px;align-self:flex-start}
+footer{background:var(--panel);font-size:15px;color:var(--soft)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.compass{display:none}}
+</style>
+</head>
+<body>
+<div class="draft">Werkversies ter bespreking. Geen vastgesteld beleid en geen juridisch advies.</div>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>AI op school</h1>
+<p>Drie werkversies over AI-geletterdheid in het primair en voortgezet onderwijs: afspraken voor medewerkers, een e-learning voor docenten en een korte zelfevaluatie om te zien waar je staat.</p>
+</div>
+<svg class="compass" viewBox="0 0 400 400" role="img" aria-label="Kompas met een wijzer en een ring in drie kleuren: groen voor mag, oranje voor mag onder voorwaarden, rood voor mag niet">
+<circle cx="206" cy="210" r="170" fill="#CFDFE8" opacity=".55"/>
+<circle cx="200" cy="200" r="170" fill="#ffffff"/>
+<path d="M200 30 A170 170 0 0 1 347.2 285 L320.2 269.5 A139 139 0 0 0 200 61 Z" fill="#D2D8BC"/>
+<path d="M347.2 285 A170 170 0 0 1 52.8 285 L79.8 269.5 A139 139 0 0 0 320.2 269.5 Z" fill="#EFE1B6"/>
+<path d="M52.8 285 A170 170 0 0 1 200 30 L200 61 A139 139 0 0 0 79.8 269.5 Z" fill="#ECC9B0"/>
+<circle cx="200" cy="200" r="132" fill="#FAFAF9"/>
+<g stroke="#3A332E" stroke-width="3"><line x1="200" y1="72" x2="200" y2="90"/><line x1="200" y1="310" x2="200" y2="328"/><line x1="72" y1="200" x2="90" y2="200"/><line x1="310" y1="200" x2="328" y2="200"/></g>
+<polygon points="200,92 222,200 200,212 178,200" fill="#F6E4D8" transform="rotate(38 200 200)"/>
+<polygon points="200,92 200,212 178,200" fill="#EAD6C8" transform="rotate(38 200 200)"/>
+<polygon points="200,308 222,200 200,188 178,200" fill="#E3ECF2" transform="rotate(38 200 200)"/>
+<polygon points="200,308 200,188 178,200" fill="#CFDFE8" transform="rotate(38 200 200)"/>
+<circle cx="200" cy="200" r="14" fill="#3A332E"/><circle cx="196" cy="196" r="4" fill="#fff" opacity=".7"/>
+<g font-family="Calibri, Carlito, sans-serif" font-weight="700" font-size="19" fill="#3A332E" text-anchor="middle">
+<text x="318" y="128" transform="rotate(60 318 128)">mag</text>
+<text x="200" y="356">onder voorwaarden</text>
+<text x="82" y="128" transform="rotate(-60 82 128)">mag niet</text>
+</g>
+</svg>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="cards">
+<a class="card k" href="ai-kompas.html"><b class="tag">Gedragscode</b><h2>AI-kompas</h2><p>Wat mag wel, wat niet en wat onder voorwaarden? Met een stoplicht, een beslishulp, regels voor privacy en toetsing, en de open keuzes voor bestuur en team.</p><span>Open het AI-kompas</span></a>
+<a class="card e" href="ai-geletterdheid-docenten.html"><b class="tag">E-learning</b><h2>AI-geletterd voor de klas</h2><p>Negen basismodules en vier verdiepingen voor docenten, met uitleg, doe-opdrachten, voorbeelden per sector en vak, en een zelfreflectie.</p><span>Start de e-learning</span></a>
+<a class="card z" href="zelfevaluatie-ai-werksessie.html"><b class="tag">Zelfevaluatie</b><h2>Waar sta jij met AI op school?</h2><p>Elf korte vragen over wat je echt doet met AI. Je ziet je profiel per competentie en kunt het delen. Er wordt niets opgeslagen.</p><span>Doe de zelfevaluatie</span></a>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">Gebaseerd op onder meer het Kennisnet-raamwerk AI-geletterdheid (september 2026) en de AI-verordening. Concept, december 2026.</div></footer>
+</body>
+</html>

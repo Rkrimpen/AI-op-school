@@ -8,4 +8,4 @@ Werkversies (concept) van drie HTML-pagina's over AI-geletterdheid in het primai
 | `ai-geletterdheid-docenten.html` | Concept e-learning AI-geletterdheid voor docenten (basis- en verdiepingsmodules) |
 | `zelfevaluatie-ai-werksessie.html` | Korte zelfevaluatie van het eigen AI-niveau, met groepsoverzicht (alleen lokaal in de browser) |
 
-De pagina's zijn zelfstandige HTML-bestanden: open ze in een browser. Het zijn concepten om te bespreken, geen vastgesteld beleid en geen juridisch advies.
+Online via GitHub Pages: https://rkrimpen.github.io/AI-op-school/ (startpagina `index.html` met links naar de drie pagina's). De pagina's zijn zelfstandige HTML-bestanden en werken ook lokaal in een browser. Het zijn concepten om te bespreken, geen vastgesteld beleid en geen juridisch advies.
