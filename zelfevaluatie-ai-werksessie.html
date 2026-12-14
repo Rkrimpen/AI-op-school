@@ -258,7 +258,7 @@ function build(){
  const st=Q.filter((q,i)=>codes[i]>=2).map((q,i)=>q), gr=Q.filter((q,i)=>codes[i]!=="x"&&codes[i]<=1);
  const sIdx=Q.map((q,i)=>i).filter(i=>codes[i]!=="x"&&+codes[i]>=2), gIdx=Q.map((q,i)=>i).filter(i=>codes[i]!=="x"&&+codes[i]<=1);
  $("#sterk").innerHTML=sIdx.length?sIdx.map(i=>`<li>${Q[i].t} (${LV[codes[i]]})</li>`).join(""):"<li>Nog geen onderdeel op gevorderd of hoger.</li>";
- $("#groei").innerHTML=gIdx.length?gIdx.map(i=>`<li>${Q[i].t}: ${esc(Q[i].o[+codes[i]+1])}</li>`).join(""):"<li>Overal gevorderd of hoger. Kijk wie je in de groep kunt helpen.</li>";
+ $("#groei").innerHTML=gIdx.length?gIdx.map(i=>`<li>${Q[i].t}: ${esc(Q[i].o[+codes[i]+1])}</li>`).join(""):(!sIdx.length?"<li>Nog geen vragen beantwoord. Vul eerst de vragen in om je groeipunten te zien.</li>":sIdx.length<Q.length?"<li>Alle beantwoorde onderdelen staan op gevorderd of hoger. Beantwoord ook de overgeslagen vragen voor een volledig beeld.</li>":"<li>Overal gevorderd of hoger. Kijk wie je in de groep kunt helpen.</li>");
  const nm=clean($("#nm").value)||"Anoniem",rol=clean($("#rol").value),sec=clean($("#sec").value);
  const t=["AI-profiel werksessie AI-geletterdheid",
  `Naam: ${nm}${rol?" | Rol: "+rol:""}${sec?" | Sector: "+sec:""}`,

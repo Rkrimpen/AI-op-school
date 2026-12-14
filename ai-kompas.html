@@ -461,7 +461,7 @@ if(v.pg==='ja'&&v.ok==='nee'){out.classList.add('r');out.innerHTML='<b>Rood: dit
 if(need.some(k=>!v[k])){out.textContent='Beantwoord de vragen om de kleur te zien.';return}
 const c=[];if(v.pg==='ja')c.push('gebruik alleen de gegevens die echt nodig zijn');
 if(v.besluit==='ja')c.push('jij beoordeelt en beslist zelf; AI is hooguit een hulpmiddel');
-if(v.lln==='ja')c.push('check de leeftijdsgrens en zet het toegestane AI-niveau op de opdracht');
+if(v.lln==='ja')c.push('gebruik alleen een door de school goedgekeurde tool met je schoolaccount, check de leeftijdsgrens en zet het toegestane AI-niveau op de opdracht');
 if(c.length){out.classList.add('o');out.innerHTML='<b>Oranje: mag onder voorwaarden.</b><br>'+c.map(x=>x[0].toUpperCase()+x.slice(1)+'.').join(' ')}
 else{out.classList.add('g');out.innerHTML='<b>Groen: mag.</b><br>Controleer wel wat de AI maakt voordat je het gebruikt.'}};
 document.getElementById('helper').addEventListener('change',judge);
